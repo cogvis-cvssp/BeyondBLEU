@@ -1,0 +1,56 @@
+{
+  "model": "qwen2.5-32b",
+  "backend": "vllm",
+  "hardware": {
+    "gpu": {
+      "accelerators": [
+        {
+          "name": "NVIDIA GeForce RTX 5090",
+          "memory_mib": 32607,
+          "compute_capability": "12.0"
+        }
+      ],
+      "count": 1,
+      "driver_version": "590.48.01",
+      "cuda_driver_version": "13.1",
+      "interconnect": "N/A (single accelerator)"
+    },
+    "cpu": {
+      "model": "Intel(R) Core(TM) Ultra 9 285",
+      "logical_cores": 24,
+      "memory_gib": 62.3
+    }
+  },
+  "software": {
+    "python": "3.13.5",
+    "platform": "Linux-6.8.0-110-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "torch": "2.11.0",
+      "vllm": null,
+      "transformers": "5.2.0",
+      "sacrebleu": "2.6.0",
+      "scipy": "1.17.1",
+      "numpy": "2.4.2",
+      "requests": "2.32.3",
+      "tqdm": "4.67.1"
+    },
+    "cuda_runtime": "13.0",
+    "cudnn": 91900,
+    "nccl": "2.28.9",
+    "nvcc": null,
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
+  },
+  "compute": {
+    "wall_clock_s": 73674.46,
+    "wall_clock_h": 20.4651,
+    "n_devices_used": 1,
+    "gpu_hours": 20.4651
+  },
+  "inference": {
+    "llm_calls_new": 2238494,
+    "llm_calls_cached": 0,
+    "concurrency": 48,
+    "throughput_req_per_s": 30.384,
+    "amortized_latency_s_per_req": 1.58
+  }
+}

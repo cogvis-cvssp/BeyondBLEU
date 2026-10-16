@@ -1,0 +1,7 @@
+condition,label,n_models,x_mean,x_std,content_mean,content_std,function_mean,function_std
+baseline,baseline,6,100.00,0.00,100.00,0.00,100.00,0.00
+temporal_shuffle_frames,shuffle,6,14.77,9.17,35.09,5.04,62.80,6.05
+mask_hands,mask-hands,6,70.78,11.32,80.48,6.72,91.79,3.00
+mask_face,mask-face,6,53.23,6.25,71.91,2.41,85.78,1.93
+mask_face_hands,mask-F+H,6,23.30,11.21,37.94,8.43,68.27,5.83
+gaussian_noise,gauss,6,0.95,1.53,12.45,1.84,69.23,13.46

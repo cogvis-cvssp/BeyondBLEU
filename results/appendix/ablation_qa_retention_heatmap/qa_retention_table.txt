@@ -1,0 +1,22 @@
+Merged ablation heatmap: QA accuracy, retention (% of baseline)
+========================================================================================
+
+Phoenix-2014T
+model           SingleStream   CiCo  FLA-LLM  SignCL  GFSLT-VLP   C2RL
+Baseline               100.0  100.0    100.0   100.0      100.0  100.0
+Hands                   68.5   84.4     76.2    83.9       84.5   79.5
+Face                    65.9   66.2     73.0    67.6       68.2   73.5
+Face+Hands              19.7   38.3     36.8    38.8       42.3   39.9
+Shuffle                 20.2   31.7     28.3    32.9       24.3   27.3
+Gaussian noise           8.3   11.8      9.8    14.7        8.3    8.1
+
+
+CSL-Daily
+model           SingleStream   CiCo  FLA-LLM  SignCL  GFSLT-VLP   C2RL
+Baseline               100.0  100.0    100.0   100.0      100.0  100.0
+Hands                    6.2   12.5     18.9    15.1       15.1   21.3
+Face                    58.0   74.1     81.3    60.8       68.6   70.9
+Face+Hands               3.2    7.4      7.6     9.1        8.9   12.0
+Shuffle                 13.8   24.0     11.7    27.6       22.6   45.2
+Gaussian noise           0.8    2.5      2.4     3.3        2.8    6.4
+

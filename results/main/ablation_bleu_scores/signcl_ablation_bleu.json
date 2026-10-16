@@ -1,0 +1,89 @@
+{
+  "phoenix": {
+    "baseline": {
+      "bleu_1": 46.48120670910528,
+      "bleu_4": 22.69,
+      "bleu_4_ci_low": 19.71817755791072,
+      "bleu_4_ci_high": 24.111372473996987,
+      "rouge_l": 0.42998986583654414,
+      "rouge_l_ci_low": 0.40807342140725245,
+      "rouge_l_ci_high": 0.45314996739382,
+      "time_s": 180.8603916168213,
+      "n_unique": 608
+    },
+    "gaussian_noise": {
+      "bleu_1": 15.656692614106946,
+      "bleu_4": 0.3979468420479106,
+      "bleu_4_ci_low": 0.3168444134084951,
+      "bleu_4_ci_high": 0.4714247582281502,
+      "rouge_l": 0.0776715754075071,
+      "rouge_l_ci_low": 0.07169166592991338,
+      "rouge_l_ci_high": 0.08410140252659166,
+      "time_s": 177.90004658699036
+    },
+    "temporal_shuffle_frames": {
+      "bleu_4": 6.3681
+    },
+    "mask_hands": {
+      "bleu_4": 18.7408
+    },
+    "mask_face": {
+      "bleu_4": 14.3846
+    },
+    "mask_face_hands": {
+      "bleu_4": 7.9716
+    },
+    "mask_hands_bbox": {
+      "bleu_4": 17.4995
+    },
+    "mask_face_bbox": {
+      "bleu_4": 13.837
+    },
+    "mask_face_hands_bbox": {
+      "bleu_4": 6.4648
+    }
+  },
+  "csl": {
+    "baseline": {
+      "bleu_1": 37.31169087027888,
+      "bleu_4": 10.882890940373182,
+      "bleu_4_ci_low": 10.02706567959989,
+      "bleu_4_ci_high": 11.702832936796696,
+      "rouge_l": 35.692135618831735,
+      "rouge_l_ci_low": 34.684348360327085,
+      "rouge_l_ci_high": 36.71497887687308,
+      "time_s": 281.6449291706085
+    },
+    "gaussian_noise": {
+      "bleu_1": 13.685568197521768,
+      "bleu_4": 0.229937731095058,
+      "bleu_4_ci_low": 0.13125471820523327,
+      "bleu_4_ci_high": 0.33061554316847264,
+      "rouge_l": 12.795570004095575,
+      "rouge_l_ci_low": 12.48046388918941,
+      "rouge_l_ci_high": 13.136304292600109,
+      "time_s": 276.37540650367737
+    },
+    "temporal_shuffle_frames": {
+      "bleu_4": 2.5454
+    },
+    "mask_hands": {
+      "bleu_4": 2.1575
+    },
+    "mask_face": {
+      "bleu_4": 7.0633
+    },
+    "mask_face_hands": {
+      "bleu_4": 0.8668
+    },
+    "mask_hands_bbox": {
+      "bleu_4": 1.3744
+    },
+    "mask_face_bbox": {
+      "bleu_4": 4.4468
+    },
+    "mask_face_hands_bbox": {
+      "bleu_4": 0.304
+    }
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "label": "Gloss (input)",
+    "content": 92.63996138996139,
+    "function": 7.360038610038611,
+    "section": "Word distribution"
+  },
+  {
+    "label": "Text (output)",
+    "content": 67.33623336745138,
+    "function": 32.663766632548615,
+    "section": "Word distribution"
+  },
+  {
+    "label": "C2RL",
+    "content": 62.5308522536893,
+    "function": 37.469147746310696,
+    "section": "BLEU-4 attribution",
+    "_order": "C2RL"
+  },
+  {
+    "label": "FlaLLM",
+    "content": 61.20718292347262,
+    "function": 38.79281707652736,
+    "section": "BLEU-4 attribution",
+    "_order": "FlaLLM"
+  },
+  {
+    "label": "GFSLT",
+    "content": 63.37482449508586,
+    "function": 36.62517550491414,
+    "section": "BLEU-4 attribution",
+    "_order": "GFSLT"
+  },
+  {
+    "label": "CiCo",
+    "content": 64.05782102289598,
+    "function": 35.942178977104035,
+    "section": "BLEU-4 attribution",
+    "_order": "CiCo"
+  },
+  {
+    "label": "SignCL",
+    "content": 63.06571530565924,
+    "function": 36.934284694340754,
+    "section": "BLEU-4 attribution",
+    "_order": "SignCL"
+  },
+  {
+    "label": "SS",
+    "content": 63.34335963462225,
+    "function": 36.65664036537773,
+    "section": "BLEU-4 attribution",
+    "_order": "SS"
+  },
+  {
+    "label": "C2RL",
+    "content": 95.2289465257765,
+    "function": 4.771053474223503,
+    "section": "QA attribution"
+  },
+  {
+    "label": "CiCo",
+    "content": 95.71214392803599,
+    "function": 4.2878560719640175,
+    "section": "QA attribution"
+  },
+  {
+    "label": "FlaLLM",
+    "content": 95.42944785276075,
+    "function": 4.570552147239264,
+    "section": "QA attribution"
+  },
+  {
+    "label": "GFSLT",
+    "content": 95.14654900724867,
+    "function": 4.853450992751339,
+    "section": "QA attribution"
+  },
+  {
+    "label": "SignCL",
+    "content": 95.45881616035076,
+    "function": 4.541183839649233,
+    "section": "QA attribution"
+  },
+  {
+    "label": "SS",
+    "content": 95.3458472615068,
+    "function": 4.654152738493186,
+    "section": "QA attribution"
+  }
+]

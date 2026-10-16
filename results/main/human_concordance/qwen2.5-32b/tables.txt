@@ -1,0 +1,193 @@
+==============================================================================================================================
+BLEU-4 vs QA CONCORDANCE WITH HUMAN JUDGMENTS: WMT 2011-2024
+==============================================================================================================================
+Kendall tau-like: tau = (concordant - discordant) / (concordant + discordant),
+computed over HUMAN pairwise preferences. Positive = the metric ranks the way
+the annotators did. Two tie conventions, because they disagree:
+  tau_off  official WMT17-19 -- a metric TIE is scored as a loss.
+  tau_net  tied pairs excluded (pre-2017 RR convention, and the repo's pair%).
+  tau_mat  BOTH metrics restricted to the pairs BOTH resolve (the fair
+           head-to-head), with cov% = how much of the set survives.
+QA takes only ~n_questions+1 distinct values so it ties often; BLEU-4 is
+near-continuous. tau_off therefore penalises QA for COARSENESS, not for being
+wrong, while tau_net lets each metric pick its own subsample, which favours
+QA because the pairs it does separate are the easy, large-gap ones. tau_mat is
+the like-for-like comparison; it is silent about the pairs QA cannot split.
+
+VALIDATED against WMT's own published statistic on newstest2018.en-de (n=1670):
+  WMT official sentBLEU tau = +0.6527   ours BLEU-4 tau = +0.6503   (gap = sacrebleu vs Moses smoothing)
+
+REGIMES: RR 2011-2016 (ranked 5-way, ordinal) | daRR 2017-2019 (DA >=25pt
+margin) | MQM 2020-2024 (typed spans, preferences DERIVED by us at a >=1.0
+severity margin -- not collected judgments).
+
+prefs = human preferences usable after intersecting with our 250-segment
+sample and our scored systems.  (!) marks n < 200 (too few to interpret).
+
+test set               yr   reg  prefs | BLEUoff BLEUnet   tie% |  QA off  QA net   tie% | BLEUmat  QA mat   cov% | win
+------------------------------------------------------------------------------------------------------------------------------
+newstest2011.de-en   2011    RR    460 |  -0.013  +0.032   4.3% |  -0.417  -0.053  38.5% |  -0.086  -0.057  60.9% |  QA
+newstest2011.en-de   2011    RR    598 |  -0.080  -0.053   2.8% |  -0.338  +0.094  39.5% |  -0.047  +0.098  60.0% |  QA
+newstest2011.en-es   2011    RR    546 |  +0.062  +0.094   2.9% |  -0.421  +0.137  49.1% |  +0.162  +0.147  49.8% |  BLEU
+newstest2012.cs-en   2012    RR    902 |  +0.164  +0.191   2.2% |  -0.233  +0.210  36.6% |  +0.299  +0.217  62.3% |  BLEU
+newstest2012.de-en   2012    RR    936 |  +0.139  +0.180   3.5% |  -0.284  +0.255  43.0% |  +0.178  +0.264  55.1% |  QA
+newstest2012.en-de   2012    RR   1413 |  +0.154  +0.199   3.8% |  -0.179  +0.306  37.1% |  +0.230  +0.310  61.9% |  QA
+newstest2012.en-es   2012    RR    840 |  +0.198  +0.259   4.9% |  -0.486  +0.168  56.0% |  +0.227  +0.188  42.5% |  BLEU
+newstest2013.cs-en   2013    RR   6836 |  +0.161  +0.216   4.5% |  -0.438  +0.217  53.8% |  +0.196  +0.214  45.4% |  QA
+newstest2013.de-en   2013    RR  10191 |  +0.106  +0.200   7.8% |  -0.399  +0.290  53.4% |  +0.211  +0.302  44.8% |  QA
+newstest2013.en-de   2013    RR   5964 |  +0.067  +0.144   6.8% |  -0.330  +0.314  49.0% |  +0.119  +0.311  48.8% |  QA
+newstest2013.en-es   2013    RR   4920 |  +0.096  +0.195   8.3% |  -0.526  +0.147  58.7% |  +0.206  +0.154  39.3% |  BLEU
+newstest2013.en-ru   2013    RR   7268 |  +0.091  +0.199   9.0% |  -0.422  +0.261  54.1% |  +0.206  +0.260  44.0% |  QA
+newstest2013.ru-en   2013    RR  12349 |  +0.120  +0.170   4.2% |  -0.450  +0.174  53.2% |  +0.190  +0.176  45.6% |  BLEU
+newstest2014.cs-en   2014    RR   1283 |  +0.180  +0.222   3.4% |  -0.308  +0.405  50.7% |  +0.239  +0.398  48.2% |  QA
+newstest2014.de-en   2014    RR   1595 |  +0.201  +0.238   3.0% |  -0.214  +0.363  42.3% |  +0.244  +0.356  56.0% |  QA
+newstest2014.en-de   2014    RR   3613 |  +0.169  +0.232   5.1% |  -0.301  +0.307  46.6% |  +0.257  +0.317  51.5% |  QA
+newstest2014.en-ru   2014    RR   1320 |  +0.304  +0.371   4.9% |  -0.374  +0.424  56.1% |  +0.392  +0.410  42.4% |  QA
+newstest2014.ru-en   2014    RR   2073 |  +0.203  +0.224   1.7% |  -0.353  +0.205  46.3% |  +0.241  +0.206  53.1% |  BLEU
+newstest2015.cs-en   2015    RR   1151 |  +0.418  +0.455   2.5% |  -0.272  +0.404  48.1% |  +0.425  +0.394  50.5% |  BLEU
+newstest2015.de-en   2015    RR   2607 |  +0.174  +0.263   7.0% |  -0.403  +0.311  54.5% |  +0.221  +0.314  43.7% |  QA
+newstest2015.en-de   2015    RR   3886 |  +0.209  +0.246   3.0% |  -0.352  +0.344  51.8% |  +0.175  +0.340  47.1% |  QA
+newstest2015.en-ru   2015    RR   1844 |  +0.338  +0.442   7.2% |  -0.267  +0.374  46.6% |  +0.391  +0.385  51.6% |  BLEU
+newstest2015.ru-en   2015    RR   2496 |  +0.259  +0.324   4.9% |  -0.273  +0.345  46.0% |  +0.361  +0.352  52.6% |  BLEU
+newstest2016.cs-en   2016    RR   1059 |  +0.160  +0.204   3.7% |  -0.449  +0.283  57.0% |  +0.183  +0.256  41.4% |  QA
+newstest2016.de-en   2016    RR   1427 |  +0.332  +0.432   7.0% |  -0.403  +0.434  58.4% |  +0.482  +0.423  40.1% |  BLEU
+newstest2016.en-de   2016    RR   3416 |  +0.235  +0.357   9.0% |  -0.320  +0.375  50.6% |  +0.344  +0.425  43.2% |  QA
+newstest2016.en-ru   2016    RR   1731 |  +0.310  +0.374   4.6% |  -0.329  +0.303  48.5% |  +0.367  +0.318  49.1% |  BLEU
+newstest2016.ru-en   2016    RR   1526 |  +0.286  +0.342   4.2% |  -0.402  +0.295  53.9% |  +0.293  +0.307  45.4% |  QA
+------------------------------------------------------------------------------------------------------------------------------   <- regime break: RR | daRR
+newstest2017.cs-en   2017  daRR      0 |       -       -   0.0% |       -       -   0.0% |       -       -   0.0% |   (!)
+newstest2017.de-en   2017  daRR      0 |       -       -   0.0% |       -       -   0.0% |       -       -   0.0% |   (!)
+newstest2017.en-de   2017  daRR    277 |  +0.213  +0.235   1.8% |  -0.264  +0.244  40.8% |  +0.259  +0.247  58.5% |  BLEU
+newstest2017.en-ru   2017  daRR      0 |       -       -   0.0% |       -       -   0.0% |       -       -   0.0% |   (!)
+newstest2017.en-zh   2017  daRR      0 |       -       -   0.0% |       -       -   0.0% |       -       -   0.0% |   (!)
+newstest2017.ru-en   2017  daRR      0 |       -       -   0.0% |       -       -   0.0% |       -       -   0.0% |   (!)
+newstest2017.zh-en   2017  daRR      0 |       -       -   0.0% |       -       -   0.0% |       -       -   0.0% |   (!)
+newstest2018.cs-en   2018  daRR    429 |  +0.240  +0.282   3.3% |  -0.459  +0.115  51.5% |  +0.323  +0.104  46.9% |  BLEU
+newstest2018.de-en   2018  daRR   6268 |  +0.422  +0.450   1.9% |  -0.111  +0.463  39.2% |  +0.516  +0.463  60.1% |  BLEU
+newstest2018.en-de   2018  daRR   1670 |  +0.650  +0.673   1.4% |  -0.172  +0.572  47.4% |  +0.676  +0.570  51.8% |  BLEU
+newstest2018.en-ru   2018  daRR   1166 |  +0.376  +0.403   2.0% |  -0.425  +0.229  53.3% |  +0.357  +0.227  46.1% |  BLEU
+newstest2018.en-zh   2018  daRR   1964 |  +0.249  +0.269   1.5% |  -0.339  +0.307  49.4% |  +0.367  +0.308  50.4% |  BLEU
+newstest2018.ru-en   2018  daRR    508 |  +0.248  +0.278   2.4% |  -0.252  +0.338  44.1% |  +0.266  +0.345  54.7% |  QA
+newstest2018.zh-en   2018  daRR   1348 |  +0.175  +0.190   1.3% |  -0.282  +0.124  36.1% |  +0.196  +0.124  63.5% |  BLEU
+newstest2019.de-en   2019  daRR  10301 |  +0.047  +0.150   9.0% |  -0.428  +0.199  52.2% |  +0.202  +0.204  46.6% |  QA
+newstest2019.en-de   2019  daRR  13224 |  +0.233  +0.292   4.6% |  -0.220  +0.430  45.4% |  +0.399  +0.431  53.9% |  QA
+newstest2019.en-ru   2019  daRR   3240 |  +0.438  +0.483   3.0% |  -0.250  +0.234  39.2% |  +0.499  +0.232  59.6% |  BLEU
+newstest2019.en-zh   2019  daRR   2433 |  +0.267  +0.283   1.2% |  -0.318  +0.199  43.1% |  +0.302  +0.201  56.8% |  BLEU
+newstest2019.ru-en   2019  daRR   4951 |  +0.079  +0.116   3.3% |  -0.392  +0.221  50.2% |  +0.132  +0.217  49.0% |  QA
+newstest2019.zh-en   2019  daRR   3913 |  +0.343  +0.356   1.0% |  +0.043  +0.398  25.4% |  +0.425  +0.397  74.5% |  BLEU
+------------------------------------------------------------------------------------------------------------------------------   <- regime break: daRR | MQM
+wmt20.en-de          2020   MQM  14766 |  +0.268  +0.317   3.7% |  -0.621  +0.165  67.5% |  +0.317  +0.168  31.8% |  BLEU
+wmt20.zh-en          2020   MQM  32439 |  +0.123  +0.156   2.9% |  -0.474  +0.221  56.9% |  +0.140  +0.220  42.6% |  QA
+wmt21.en-de          2021   MQM   7845 |  -0.052  +0.070  11.4% |  -0.714  +0.067  73.2% |  +0.017  +0.070  25.7% |  QA
+ted.en-de            2021   MQM   7730 |  -0.107  +0.108  19.4% |  -0.733  +0.090  75.5% |  +0.107  +0.094  23.0% |  BLEU
+wmt21.zh-en          2021   MQM  13599 |  +0.017  +0.080   5.8% |  -0.586  +0.088  61.9% |  +0.065  +0.087  37.4% |  QA
+ted.zh-en            2021   MQM   8539 |  -0.135  +0.011  14.5% |  -0.716  +0.056  73.1% |  -0.014  +0.048  25.6% |  QA
+wmt22.en-de          2022   MQM  34691 |  +0.164  +0.293  10.0% |  -0.590  +0.204  66.0% |  +0.303  +0.201  32.5% |  BLEU
+wmt22.en-ru          2022   MQM  53630 |  +0.137  +0.232   7.7% |  -0.474  +0.228  57.2% |  +0.258  +0.231  40.7% |  BLEU
+wmt22.en-zh          2022   MQM  69048 |  +0.122  +0.184   5.2% |  -0.645  +0.163  69.5% |  +0.196  +0.165  30.2% |  BLEU
+wmt22.zh-en          2022   MQM  59482 |  +0.135  +0.172   3.2% |  -0.345  +0.257  47.9% |  +0.199  +0.256  51.3% |  QA
+wmt23.en-de          2023   MQM  19087 |  +0.227  +0.255   2.2% |  -0.402  +0.208  50.5% |  +0.290  +0.208  49.3% |  BLEU
+wmt23.he-en          2023   MQM  25423 |  +0.245  +0.285   3.1% |  -0.234  +0.433  46.6% |  +0.346  +0.431  52.8% |  QA
+wmt23.zh-en          2023   MQM  78024 |  +0.085  +0.156   6.2% |  -0.365  +0.184  46.4% |  +0.177  +0.184  52.4% |  QA
+wmt24.en-de          2024   MQM  39927 |  +0.206  +0.248   3.4% |  -0.364  +0.168  45.6% |  +0.274  +0.167  53.6% |  BLEU
+wmt24.en-es          2024   MQM  21579 |  +0.217  +0.253   2.9% |  -0.401  +0.210  50.5% |  +0.264  +0.211  48.8% |  BLEU
+wmt24.ja-zh          2024   MQM  29693 |  +0.256  +0.259   0.3% |  -0.062  +0.303  28.1% |  +0.278  +0.303  71.9% |  QA
+------------------------------------------------------------------------------------------------------------------------------
+  by tau_mat (matched head-to-head) over adequately-powered sets: QA higher in 29/58, BLEU higher in 29/58
+
+  PER-REGIME MEANS (adequately-powered sets only; the gold differs in kind
+  between regimes, so these do NOT form a trend line):
+    regime    n sets  BLEUoff  BLEUnet  BLEUmat   QA off   QA net   QA mat  BLEUtie%   QAtie%
+    RR            28   +0.180   +0.241   +0.240   -0.355   +0.275   +0.278      4.9%    49.3%
+    daRR          14   +0.284   +0.319   +0.351   -0.276   +0.291   +0.291      2.7%    44.1%
+    MQM           16   +0.119   +0.192   +0.201   -0.483   +0.190   +0.190      6.4%    57.3%
+
+==============================================================================================================================
+SYSTEM LEVEL: per-system human win-rate vs per-system mean metric
+==============================================================================================================================
+Human side = (wins - losses) / (wins + losses) over that system's
+comparisons, the statistic WMT used to rank systems from RR before
+TrueSkill. Both sides are scalars here, so unlike the segment level
+Pearson and Spearman are defined too. n = systems (small!): the SE on tau
+is roughly 0.4 at n=8 and 0.15 at n=30, so read these as indicative and
+do NOT rank test sets by them.
+
+test set               yr   reg  nsys |   BLEU r  BLEU rho  BLEU tau |     QA r    QA rho    QA tau | win (tau)
+------------------------------------------------------------------------------------------------------------------------------
+newstest2011.de-en   2011    RR    19 |   +0.417    +0.330    +0.205 |   +0.351    +0.391    +0.263 |  QA
+newstest2011.en-de   2011    RR    21 |   +0.530    +0.469    +0.314 |   +0.709    +0.734    +0.571 |  QA
+newstest2011.en-es   2011    RR    14 |   +0.778    +0.605    +0.464 |   +0.811    +0.700    +0.508 |  QA
+newstest2012.cs-en   2012    RR     6 |   +0.693    +0.657    +0.467 |   +0.279    +0.543    +0.333 |  BLEU
+newstest2012.de-en   2012    RR    15 |   +0.357    +0.321    +0.200 |   +0.769    +0.786    +0.619 |  QA
+newstest2012.en-de   2012    RR    15 |   +0.559    +0.600    +0.448 |   +0.751    +0.525    +0.391 |  BLEU
+newstest2012.en-es   2012    RR    10 |   +0.381    +0.503    +0.378 |   +0.759    +0.721    +0.556 |  QA
+newstest2013.cs-en   2013    RR    11 |   +0.946    +0.909    +0.746 |   +0.838    +0.773    +0.600 |  BLEU
+newstest2013.de-en   2013    RR    17 |   +0.893    +0.863    +0.691 |   +0.441    +0.417    +0.265 |  BLEU
+newstest2013.en-de   2013    RR    15 |   +0.788    +0.825    +0.657 |   +0.784    +0.886    +0.695 |  QA
+newstest2013.en-es   2013    RR    13 |   +0.831    +0.830    +0.667 |   +0.803    +0.434    +0.256 |  BLEU
+newstest2013.en-ru   2013    RR    14 |   +0.695    +0.728    +0.560 |   +0.775    +0.802    +0.626 |  QA
+newstest2013.ru-en   2013    RR    19 |   +0.614    +0.754    +0.602 |   -0.008    +0.056    +0.053 |  BLEU
+newstest2014.cs-en   2014    RR     5 |   +0.824    +0.700    +0.600 |   +0.910    +0.900    +0.800 |  QA
+newstest2014.de-en   2014    RR    13 |   +0.662    +0.688    +0.555 |   +0.421    +0.206    +0.116 |  BLEU
+newstest2014.en-de   2014    RR    16 |   +0.282    +0.485    +0.350 |   +0.723    +0.700    +0.517 |  QA
+newstest2014.en-ru   2014    RR     8 |   +0.907    +0.595    +0.429 |   +0.923    +0.976    +0.929 |  QA
+newstest2014.ru-en   2014    RR    12 |   +0.739    +0.657    +0.485 |   -0.049    +0.154    +0.061 |  BLEU
+newstest2015.cs-en   2015    RR     7 |   +0.940    +0.714    +0.524 |   +0.360    +0.000    -0.048 |  BLEU
+newstest2015.de-en   2015    RR    13 |   +0.913    +0.907    +0.744 |   +0.161    +0.165    +0.103 |  BLEU
+newstest2015.en-de   2015    RR    16 |   +0.517    +0.509    +0.433 |   +0.487    +0.324    +0.217 |  BLEU
+newstest2015.en-ru   2015    RR     8 |   +0.811    +0.738    +0.571 |   +0.668    +0.619    +0.500 |  BLEU
+newstest2015.ru-en   2015    RR    12 |   +0.508    +0.552    +0.424 |   +0.554    +0.385    +0.242 |  BLEU
+newstest2016.cs-en   2016    RR     6 |   +0.897    +0.829    +0.733 |   +0.680    +0.200    +0.067 |  BLEU
+newstest2016.de-en   2016    RR    10 |   +0.824    +0.636    +0.467 |   +0.178    +0.321    +0.289 |  BLEU
+newstest2016.en-de   2016    RR    15 |   +0.546    +0.518    +0.391 |   +0.437    +0.582    +0.429 |  QA
+newstest2016.en-ru   2016    RR    12 |   +0.744    +0.636    +0.455 |   +0.552    +0.448    +0.333 |  BLEU
+newstest2016.ru-en   2016    RR    10 |   +0.626    +0.212    +0.111 |   +0.440    +0.721    +0.556 |  QA
+------------------------------------------------------------------------------------------------------------------------------   <- regime break: RR | daRR
+newstest2017.en-de   2017  daRR    15 |   +0.795    +0.804    +0.574 |   +0.050    +0.014    +0.000 |  BLEU
+newstest2018.cs-en   2018  daRR     5 |   +0.883    +0.900    +0.800 |   +0.968    +1.000    +1.000 |  QA
+newstest2018.de-en   2018  daRR    16 |   +0.966    +0.876    +0.717 |   +0.830    +0.900    +0.733 |  QA
+newstest2018.en-de   2018  daRR    15 |   +0.947    +0.864    +0.733 |   +0.622    +0.557    +0.409 |  BLEU
+newstest2018.en-ru   2018  daRR     7 |   +0.939    +0.929    +0.809 |   +0.917    +0.857    +0.714 |  BLEU
+newstest2018.en-zh   2018  daRR    13 |   +0.930    +0.802    +0.667 |   +0.691    +0.835    +0.667 |  BLEU
+newstest2018.ru-en   2018  daRR     6 |   +0.935    +0.943    +0.867 |   +0.538    +0.600    +0.333 |  BLEU
+newstest2018.zh-en   2018  daRR    11 |   +0.847    +0.564    +0.382 |   +0.710    +0.518    +0.309 |  BLEU
+newstest2019.de-en   2019  daRR    16 |   +0.758    +0.682    +0.517 |   +0.654    +0.503    +0.333 |  BLEU
+newstest2019.en-de   2019  daRR    22 |   +0.864    +0.879    +0.706 |   +0.751    +0.836    +0.662 |  BLEU
+newstest2019.en-ru   2019  daRR    12 |   +0.952    +0.909    +0.818 |   +0.850    +0.762    +0.606 |  BLEU
+newstest2019.en-zh   2019  daRR    12 |   +0.740    +0.699    +0.606 |   +0.390    +0.448    +0.333 |  BLEU
+newstest2019.ru-en   2019  daRR    13 |   +0.727    +0.797    +0.615 |   +0.790    +0.791    +0.590 |  BLEU
+newstest2019.zh-en   2019  daRR    14 |   +0.907    +0.868    +0.736 |   +0.853    +0.947    +0.846 |  QA
+------------------------------------------------------------------------------------------------------------------------------   <- regime break: daRR | MQM
+wmt20.en-de          2020   MQM     7 |   +0.966    +0.821    +0.714 |   +0.600    +0.500    +0.333 |  BLEU
+wmt20.zh-en          2020   MQM     8 |   +0.559    +0.691    +0.571 |   +0.756    +0.714    +0.571 |  BLEU
+wmt21.en-de          2021   MQM     8 |   +0.832    +0.833    +0.714 |   +0.125    +0.191    +0.143 |  BLEU
+ted.en-de            2021   MQM     8 |   +0.654    +0.667    +0.357 |   +0.821    +0.738    +0.571 |  QA
+wmt21.zh-en          2021   MQM     8 |   +0.704    +0.095    +0.071 |   +0.630    +0.357    +0.286 |  QA
+ted.zh-en            2021   MQM     8 |   -0.928    -0.905    -0.786 |   -0.436    -0.405    -0.286 |  QA
+wmt22.en-de          2022   MQM    11 |   +0.887    +0.809    +0.600 |   +0.804    +0.909    +0.746 |  QA
+wmt22.en-ru          2022   MQM    13 |   +0.782    +0.830    +0.692 |   +0.581    +0.813    +0.641 |  BLEU
+wmt22.en-zh          2022   MQM    12 |   +0.088    -0.119    -0.061 |   +0.078    +0.070    +0.061 |  QA
+wmt22.zh-en          2022   MQM    11 |   +0.861    +0.664    +0.527 |   +0.897    +0.564    +0.491 |  BLEU
+wmt23.en-de          2023   MQM    11 |   +0.837    +0.791    +0.564 |   +0.674    +0.682    +0.564 |  BLEU
+wmt23.he-en          2023   MQM    11 |   +0.723    +0.736    +0.564 |   +0.864    +0.800    +0.600 |  QA
+wmt23.zh-en          2023   MQM    14 |   +0.615    +0.670    +0.538 |   +0.660    +0.477    +0.363 |  BLEU
+wmt24.en-de          2024   MQM    17 |   +0.849    +0.603    +0.471 |   +0.827    +0.578    +0.485 |  QA
+wmt24.en-es          2024   MQM    14 |   +0.596    +0.503    +0.363 |   +0.726    +0.490    +0.385 |  QA
+wmt24.ja-zh          2024   MQM    14 |   +0.633    +0.609    +0.560 |   +0.772    +0.916    +0.780 |  QA
+------------------------------------------------------------------------------------------------------------------------------
+  by system-level tau: QA higher in 24/58, BLEU higher in 34/58
+
+    regime    n sets   BLEU r  BLEU rho  BLEU tau     QA r    QA rho    QA tau
+    RR            28   +0.687    +0.635    +0.488   +0.554    +0.517    +0.387
+    daRR          14   +0.871    +0.823    +0.682   +0.687    +0.684    +0.538
+    MQM           16   +0.604    +0.519    +0.404   +0.586    +0.525    +0.421
+==============================================================================================================================
+
+
+  UNDERPOWERED (n < 200), shown in the table but not counted above: newstest2017.cs-en, newstest2017.de-en, newstest2017.en-ru, newstest2017.en-zh, newstest2017.ru-en, newstest2017.zh-en
+  NO HUMAN GOLD AVAILABLE: newstest2017.cs-en, newstest2017.de-en, newstest2017.en-ru, newstest2017.en-zh, newstest2017.ru-en, newstest2017.zh-en
+    (WMT17 split its segment-level gold: RR-seglevel.csv covers only the
+     pairs that lacked repeat DA judgments, and the DA-seglevel.csv covering
+     the rest averages ~1.1 rated systems per segment, so no within-segment
+     pair can be formed. This is a property of the release, not a bug.)
+==============================================================================================================================

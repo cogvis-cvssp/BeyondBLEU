@@ -1,0 +1,9 @@
+name: fla_llm
+checkpoint_path: ${CHECKPOINTS_ROOT}/fla_llm/phoenix/best_checkpoint.pth
+mbart_path: ${CHECKPOINTS_ROOT}/mbart/phoenix/MBart_trimmed
+visual_encoder_path: ${CHECKPOINTS_ROOT}/mbart/phoenix/mytran
+checkpoint_path_csldaily: ${CHECKPOINTS_ROOT}/fla_llm/csl/best_checkpoint.pth
+mbart_path_csldaily: ${CHECKPOINTS_ROOT}/mbart/csl/MBart_trimmed
+visual_encoder_path_csldaily: ${CHECKPOINTS_ROOT}/mbart/csl/mytran
+decoder_type: mbart_12layers
+frozen_feature_extractor: true

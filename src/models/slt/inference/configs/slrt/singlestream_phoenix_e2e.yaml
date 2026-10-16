@@ -1,0 +1,65 @@
+# SLRT SingleStream end-to-end SLT on PHOENIX-2014T.
+# Adapted from upstream SLRT TwoStreamNetwork/experiments/configs/SingleStream/
+# phoenix-2014t_s2t.yaml.
+#
+# Raw-video to text: the wrapper instantiates an S3D backbone, pushes raw RGB
+# frames through it, then feeds the resulting head features into VLMapper + mBART.
+task: S2T
+data:
+  dataset_name: phoenix-2014t
+  level: word
+  max_sent_length: 400
+  txt_lowercase: true
+  input_data: videos
+  input_streams: [rgb]
+  transform_cfg:
+    img_size: 224
+    center_crop: false
+testing:
+  cfg:
+    recognition:
+      beam_size: 1
+    translation:
+      length_penalty: 1
+      max_length: 100
+      num_beams: 5
+model:
+  RecognitionNetwork:
+    GlossTokenizer:
+      # mBart_de gloss2ids.pkl has <s> at id 0 (S2G GlossTokenizer accepts
+      # either <s> or <si>), so it works for Phoenix.
+      gloss2id_file: checkpoints/shared/mBart_de/gloss2ids.pkl
+    fuse_method: empty
+    s3d:
+      freeze_block: 1
+      # Phoenix used the K400 action-classification S3D init upstream
+      # (1120 gloss vocab differs from CSL's 2000). s3ds_glosscls_ckpt is
+      # CSL-Daily tuned and is reserved for the CSL-Daily config.
+      pretrained_ckpt: checkpoints/shared/s3ds_actioncls_ckpt
+      use_block: 4
+    visual_head:
+      ff_kernelsize: [3, 3]
+      ff_size: 2048
+      hidden_size: 512
+      input_size: 832
+      pe: true
+  TranslationNetwork:
+    GlossEmbedding:
+      freeze: false
+      gloss2embed_file: checkpoints/shared/mBart_de/gloss_embeddings.bin
+    GlossTokenizer:
+      gloss2id_file: checkpoints/shared/mBart_de/gloss2ids.pkl
+      src_lang: de_DGS
+    TextTokenizer:
+      pretrained_model_name_or_path: checkpoints/shared/mBart_de
+      pruneids_file: checkpoints/shared/mBart_de/map_ids.pkl
+      tgt_lang: de_DE
+    freeze_txt_embed: false
+    label_smoothing: 0.2
+    overwrite_cfg:
+      attention_dropout: 0.1
+      dropout: 0.3
+    pretrained_model_name_or_path: checkpoints/shared/mBart_de
+  VLMapper:
+    in_features: 512
+    multistream_fuse: empty

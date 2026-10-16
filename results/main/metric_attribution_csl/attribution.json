@@ -1,0 +1,92 @@
+[
+  {
+    "label": "Gloss (input)",
+    "content": 94.4847286310701,
+    "function": 5.5152713689299055,
+    "section": "Word distribution"
+  },
+  {
+    "label": "Text (output)",
+    "content": 82.40896358543417,
+    "function": 17.591036414565828,
+    "section": "Word distribution"
+  },
+  {
+    "label": "C2RL",
+    "content": 54.31647980296977,
+    "function": 45.68352019703023,
+    "section": "BLEU-4 attribution",
+    "_order": "C2RL"
+  },
+  {
+    "label": "CiCo",
+    "content": 62.51472787893475,
+    "function": 37.48527212106526,
+    "section": "BLEU-4 attribution",
+    "_order": "CiCo"
+  },
+  {
+    "label": "SignCL",
+    "content": 61.567930453360844,
+    "function": 38.43206954663916,
+    "section": "BLEU-4 attribution",
+    "_order": "SignCL"
+  },
+  {
+    "label": "SS",
+    "content": 70.94605138098817,
+    "function": 29.053948619011816,
+    "section": "BLEU-4 attribution",
+    "_order": "SS"
+  },
+  {
+    "label": "FlaLLM 4.6",
+    "content": 65.26650736946698,
+    "function": 34.733492630533014,
+    "section": "BLEU-4 attribution",
+    "_order": "FlaLLM 4.6"
+  },
+  {
+    "label": "GFSLT-VLP",
+    "content": 61.468514734846394,
+    "function": 38.531485265153606,
+    "section": "BLEU-4 attribution",
+    "_order": "GFSLT-VLP"
+  },
+  {
+    "label": "C2RL",
+    "content": 99.67567567567568,
+    "function": 0.3243243243243243,
+    "section": "QA attribution"
+  },
+  {
+    "label": "CiCo",
+    "content": 99.67697277341946,
+    "function": 0.3230272265805261,
+    "section": "QA attribution"
+  },
+  {
+    "label": "FlaLLM",
+    "content": 99.90881458966565,
+    "function": 0.0911854103343465,
+    "section": "QA attribution"
+  },
+  {
+    "label": "GFSLT",
+    "content": 99.88956377691883,
+    "function": 0.11043622308117064,
+    "section": "QA attribution"
+  },
+  {
+    "label": "SignCL",
+    "content": 99.94103773584906,
+    "function": 0.0589622641509434,
+    "section": "QA attribution"
+  },
+  {
+    "label": "SS",
+    "content": 99.7765136123527,
+    "function": 0.22348638764729786,
+    "section": "QA attribution"
+  }
+]

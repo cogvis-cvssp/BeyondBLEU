@@ -1,0 +1,82 @@
+# --- regenerable caches ------------------------------------------------------
+# LLM response caches. Keyed on the full call signature, so a rerun resumes from
+# them. They are too large to track and are rebuilt by rerunning an experiment
+# against the served LLM.
+results/**/cache.jsonl
+results/**/cache_soft.jsonl
+
+# spaCy tagging memoisation, sentence-embedding cache, raw MQM span dump.
+results/**/pos_tok_cache*.json
+results/pos_tok_cache*.json
+results/**/embed_cache.npz
+results/**/spans.tsv
+
+# Figures are PNG only.
+results/**/*.pdf
+
+# Run logs (vLLM server and experiment drivers).
+logs/
+results/logs/
+results/**/*.log
+results/**/logs/
+results/**/driver.log
+
+# Per-test-set WMT banks. The merged, reference-free copy is data/qa_banks/wmt.jsonl.gz.
+results/main/metric_agreement_history/**/banks/
+# Per-segment MQM rows (large; tables.txt is tracked).
+results/main/mqm_error_decomposition/**/results.json
+results/main/mqm_error_decomposition/**/results_250seg.json
+
+# --- not redistributed ---------------------------------------------------------
+# Decoded SLT outputs and question banks as the experiments write them. Both carry
+# the benchmarks' reference sentences, which are not ours to redistribute. The QA
+# results that score them are tracked, and reference-free copies of the banks are in
+# data/qa_banks/.
+results/main/slt_predictions/
+results/**/questions.jsonl
+results/**/questions_*.jsonl
+# Human-evaluation packs and annotations. Only the tables the paper prints are tracked.
+evaluation/
+results/appendix/human_eval/tables/*
+!results/appendix/human_eval/tables/human_eval.txt
+!results/appendix/human_eval/tables/human_eval.tex
+!results/appendix/human_eval/tables/answer_quality.tex
+
+# --- local inputs --------------------------------------------------------------
+# Checkpoints and datasets (see the README, "Checkpoints" and "Configuration").
+external/
+
+# --- LaTeX build products ----------------------------------------------------
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.bbl
+*.blg
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# --- environment / editors ---------------------------------------------------
+.env
+.venv/
+venv/
+.vscode/
+.idea/
+
+# --- scratch -----------------------------------------------------------------
+*.bak
+*.bak-*
+
+# --- per-user settings ---------------------------------------------------------
+# Local paths and interpreters. site.env.template is the tracked, empty version
+# (scripts/setup_site.sh fills it in).
+/site.env

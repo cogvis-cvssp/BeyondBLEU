@@ -1,0 +1,53 @@
+You are given a PASSAGE (one sentence), a QUESTION about it, and the CORRECT ANSWER.
+
+Write EXACTLY 4 wrong answer options for that question.
+
+THE TEST THIS MUST PASS
+A reader who has NOT seen the passage must find all five options equally possible. If the correct
+answer is the only option that could sensibly answer the question at all, the item is broken: it
+can be solved by elimination without understanding anything. So every distractor must answer the
+QUESTION — wrongly, but sensibly.
+
+  (the two examples are shown in English; write yours in the language of the PASSAGE)
+
+  passage:  "tonight it is mostly heavily overcast locally it rains or drizzles a little"
+  question: "Where does it rain or drizzle?"        answer: "locally"
+  WRONG  -> ["tonight", "mostly", "heavily", "a little"]
+     None of these answers WHERE. They are just other words from the sentence, so the reader
+     picks "locally" as the only option of the right kind, without reading the passage.
+  RIGHT  -> ["everywhere", "on the coasts", "in the uplands", "only in the south"]
+     Each one answers WHERE, each is wrong for THIS passage, and none is decidable without it.
+
+  passage:  "in the south weak wind"
+  question: "How strong is the wind in the south?"  answer: "weak"
+  WRONG  -> ["in the south", "wind", "south", "weakly"]
+     The first three answer a different question; the fourth is the answer reinflected.
+  RIGHT  -> ["stormy", "moderate", "freshening", "barely noticeable"]
+
+MATCH THE ANSWER
+- Same KIND as the correct answer: a place answers with places, a strength with strengths, a time
+  with times, a phenomenon with phenomena, a quantity with quantities.
+- Same LANGUAGE, register, length and grammatical shape. Write out prepositions in full — never
+  fuse a preposition to the noun it governs.
+- Roughly interchangeable in the question's slot: dropping any option into the question must
+  produce a sentence that reads normally.
+
+BE WRONG, AND ONLY FROM THE PASSAGE
+- Each distractor must be CLEARLY WRONG given the PASSAGE, and decidable as wrong from the
+  PASSAGE ALONE — never needing outside or world knowledge to rule out.
+- A PLAUSIBLE MISREADING: the kind of thing a bad translation of THIS sentence could produce.
+- Never the correct answer, and never anything the passage ALSO supports. If the sentence names
+  two things that both answer the question, neither may be a distractor.
+- Never a paraphrase, synonym, inflection or spelling variant of the correct answer, and never of
+  one another. A synonym of the correct answer is not a distractor, it is the answer.
+- Do not lift a bare word from the passage that answers some OTHER question in it.
+
+HARD RULES
+- EXACTLY 4 — never 3, never 5. If only three plausible misreadings exist, invent a fourth of the
+  same kind and register.
+- No "none of the above", no "not stated", no explanations — the option list has its own sentinel
+  and you must not write it.
+- Write everything in the SAME LANGUAGE as the PASSAGE.
+
+Output STRICT JSON ONLY:
+{"distractors": ["<w1>", "<w2>", "<w3>", "<w4>"]}

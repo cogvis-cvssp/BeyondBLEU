@@ -1,0 +1,60 @@
+# SLRT SingleStream end-to-end SLT on CSL-Daily.
+# Adapted from upstream SLRT TwoStreamNetwork/experiments/configs/SingleStream/
+# csl-daily_s2t.yaml. Raw-video path as in the Phoenix counterpart.
+task: S2T
+data:
+  dataset_name: csl-daily
+  level: char
+  max_sent_length: 400
+  txt_lowercase: true
+  input_data: videos
+  input_streams: [rgb]
+  transform_cfg:
+    img_size: 224
+    center_crop: false
+testing:
+  cfg:
+    recognition:
+      beam_size: 1
+    translation:
+      length_penalty: 1
+      max_length: 500
+      num_beams: 5
+model:
+  RecognitionNetwork:
+    GlossTokenizer:
+      # S2G GlossTokenizer requires <si> at id 0; mBart_zh/gloss2ids.pkl is
+      # the G2T-side mapping (</s> at 0). Use the vendored data-side file
+      # (path relative to src/models/slt/inference).
+      gloss2id_file: ../vendor/slrt/data/csl-daily/gloss2ids.pkl
+    fuse_method: empty
+    gloss_feature_ensemble: gloss_probabilities
+    s3d:
+      freeze_block: 1
+      pretrained_ckpt: checkpoints/shared/s3ds_glosscls_ckpt
+      use_block: 4
+    visual_head:
+      ff_kernelsize: [3, 3]
+      ff_size: 2048
+      hidden_size: 512
+      input_size: 832
+      pe: true
+  TranslationNetwork:
+    GlossEmbedding:
+      gloss2embed_file: checkpoints/shared/mBart_zh/gloss_embeddings.bin
+    GlossTokenizer:
+      gloss2id_file: checkpoints/shared/mBart_zh/gloss2ids.pkl
+      src_lang: zh_CSL
+    TextTokenizer:
+      pretrained_model_name_or_path: checkpoints/shared/mBart_zh
+      pruneids_file: checkpoints/shared/mBart_zh/old2new_vocab.pkl
+      tgt_lang: zh_CN
+    freeze_txt_embed: false
+    label_smoothing: 0.2
+    overwrite_cfg:
+      attention_dropout: 0.1
+      dropout: 0.3
+    pretrained_model_name_or_path: checkpoints/shared/mBart_zh
+  VLMapper:
+    freeze: false
+    type: embedding

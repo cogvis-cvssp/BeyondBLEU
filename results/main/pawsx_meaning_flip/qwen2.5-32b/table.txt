@@ -1,0 +1,32 @@
+========================================================================================================
+PAWS-X MEANING-FLIP: ROC-AUC (P[paraphrase > flipped]); higher = better meaning sensitivity
+========================================================================================================
+  Lang        n  AUC-BLEU   AUC-QA      Δ   BLEU para/flip    QA% para/flip   
+  en       1995     0.705    0.875 +0.171   63.18/50.73       95.4/55.7       
+  de       1969     0.626    0.847 +0.221   46.51/35.88       92.5/58.2       
+  fr       1986     0.645    0.846 +0.202   51.46/40.68       92.6/58.2       
+  es       1998     0.629    0.850 +0.221   50.29/40.84       92.5/58.7       
+  zh       1975     0.594    0.818 +0.224   55.99/47.76       90.6/57.6       
+  ja       1969     0.545    0.795 +0.250   52.34/48.51       85.3/55.8       
+  ko       1970     0.534    0.790 +0.255   47.57/44.32       85.5/57.3       
+--------------------------------------------------------------------------------------------------------
+  mean AUC: QA 0.831  vs  BLEU 0.611   (QA wins 7/7 languages)
+
+\begin{table}[!h]
+\centering
+\caption{PAWS-X meaning-flip discrimination. ROC-AUC = probability a metric scores a true paraphrase above a meaning-flipped pair (surface overlap held high in both classes). QA improvement over BLEU shown in green.}
+\label{tab:pawsx_flip}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Lang.} & $n$ & \textbf{BLEU AUC} & \textbf{QA AUC} & \textbf{$\Delta$} \\
+\midrule
+en & 1,995 & 0.705 & \textbf{0.875} & \textcolor{green!60!black}{+0.171} \\
+de & 1,969 & 0.626 & \textbf{0.847} & \textcolor{green!60!black}{+0.221} \\
+fr & 1,986 & 0.645 & \textbf{0.846} & \textcolor{green!60!black}{+0.202} \\
+es & 1,998 & 0.629 & \textbf{0.850} & \textcolor{green!60!black}{+0.221} \\
+zh & 1,975 & 0.594 & \textbf{0.818} & \textcolor{green!60!black}{+0.224} \\
+ja & 1,969 & 0.545 & \textbf{0.795} & \textcolor{green!60!black}{+0.250} \\
+ko & 1,970 & 0.534 & \textbf{0.790} & \textcolor{green!60!black}{+0.255} \\
+\bottomrule
+\end{tabular}
+\end{table}

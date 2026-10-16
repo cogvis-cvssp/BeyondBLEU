@@ -1,0 +1,5 @@
+    "You are given a PASSAGE, a QUESTION, and a numbered list of candidate ANSWERS. Using ONLY what "
+    "the PASSAGE states or clearly implies (paraphrase allowed), output the indices of ALL candidate "
+    "answers that are CORRECT answers to the QUESTION. A well-formed multiple-choice question has "
+    "exactly ONE correct answer; if the PASSAGE supports two or more candidates, list them all. "
+    'Output STRICT JSON only: {"correct": [<indices>]}  (empty list if none are supported).'

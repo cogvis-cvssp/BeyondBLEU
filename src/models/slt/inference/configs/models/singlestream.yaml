@@ -1,0 +1,31 @@
+name: singlestream
+
+# Raw-video to text inference with the SLRT SingleStream (RGB-only) model.
+# checkpoint_path is the S2T checkpoint: visual_head + VLMapper +
+# translation_network weights, with no visual_backbone keys.
+checkpoint_path: checkpoints/singlestream/phoenix/s2t/best.ckpt
+checkpoint_path_csldaily: checkpoints/singlestream/csl/s2t/best.ckpt
+
+# The S3D backbone weights come from the SingleStream S2G checkpoint: the wrapper
+# extracts its `recognition_network.visual_backbone.*` keys, the backbone the S2T
+# head was trained against, and refuses to run without them.
+s2g_ckpt_path: checkpoints/singlestream/phoenix/s2g/best.ckpt
+s2g_ckpt_path_csldaily: checkpoints/singlestream/csl/s2g/best.ckpt
+
+# S3D init the backbone is built from before the S2G weights are overlaid (the
+# init S2G itself trained from).
+s3d_pretrained: checkpoints/shared/s3ds_actioncls_ckpt
+s3d_pretrained_csldaily: checkpoints/shared/s3ds_glosscls_ckpt
+
+# SLRT configs (`checkpoints/...` paths inside are rebased onto CHECKPOINTS_ROOT;
+# see src/models/singlestream_wrapper.py:_resolve_slrt_paths).
+slrt_config: configs/slrt/singlestream_phoenix_e2e.yaml
+slrt_config_csldaily: configs/slrt/singlestream_csldaily_e2e.yaml
+
+# mBART path used by the dataset loader's tokenizer. CSL-Daily uses mBart_zh.
+mbart_path: checkpoints/shared/mBart_de
+mbart_path_csldaily: checkpoints/shared/mBart_zh
+
+# The S2T checkpoint covers head + mapper + mBART (~47% of params); the S3D
+# backbone is loaded separately, so coverage is computed across both load steps.
+min_load_fraction: 0.85

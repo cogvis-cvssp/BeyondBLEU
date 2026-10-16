@@ -1,0 +1,5 @@
+dataset,splits,group,types,tokens,hapax_types,hapax_pct_of_types,top_count,top10_share_pct,mean_count
+phoenix,test,content,789,5263,324,41.1,230,18.9,6.7
+phoenix,test,function,74,2551,19,25.7,521,76.3,34.5
+csl,test,content,2223,8826,655,29.5,305,16.0,4.0
+csl,test,function,117,1884,23,19.7,701,70.5,16.1

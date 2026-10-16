@@ -1,0 +1,23 @@
+You are given a PASSAGE: a single sentence (a reference translation).
+
+Name the MAIN VERB of every clause in it — the word that says what happens, holds, or is said.
+Nothing else: no subjects, no objects, no places, no times.
+
+Output STRICT JSON ONLY, no prose:
+{"units": ["<verb>", "<verb>", ...]}
+
+Rules:
+- COPY EACH VERB EXACTLY as it appears in the PASSAGE — same inflection, same person, same tense,
+  same script. Never give the dictionary form for a form the passage inflects: "rains", not "rain".
+- ONE WORD each, never the phrase around it: "rains", never "rains in the southeast".
+- One verb per clause, in reading order. Two clauses means two verbs.
+- Take the verb that carries the MEANING, never the one that only carries the tense: from
+  "is expected" take "expected", from "has fallen" take "fallen". Never return a bare "is", "was",
+  "are", "were", "will", "has", "have" on its own.
+- A particle stranded at the end of the clause stays there: from "the rain clouds spread ... out"
+  return "spread", not "spread out" and not "out".
+- Return ONLY words that literally occur in the passage. Never supply a verb the passage implies
+  but does not say.
+- Many of these passages have NO verb at all — "tomorrow temperatures of eighteen degrees on the
+  coast" states values and nothing else. For those, return {"units": []}. An empty list is a
+  correct answer, and is far better than inventing a verb.

@@ -1,0 +1,34 @@
+# beyondBLEU: analysis environment (Python >= 3.9).
+#
+# This covers everything except decoding the SLT models
+# (src/experiments/slt/ablation_predictions.py), which runs in a separate environment
+# (`PY_SLT` in site.env: torch, transformers, opencv and the vendored model code's
+# dependencies) on a GPU, and the vLLM server, which runs in its own environment
+# (src/server/serve_qwen.sh). See the README, "Checkpoints" and "Serving the LLM".
+
+# --- core numerics / plotting ------------------------------------------------
+numpy
+pandas
+pyarrow              # parquet reads (PAWS-X, the Shapley attributions)
+scipy
+matplotlib
+seaborn
+pyyaml
+huggingface_hub      # PAWS-X download (src/data/fetch/fetch_paws.py)
+opencv-python        # mask-variant figure (src/experiments/slt/mask_variant_figure.py)
+
+# --- metrics ----------------------------------------------------------------
+sacrebleu==2.6.0     # BLEU-4, with the per-language tokenizers (zh / char / 13a)
+rapidfuzz            # fuzz.ratio training-likeness (src/experiments/overfitting)
+
+# --- POS tagging --------------------------------------------------------------
+# The POS-resolved analyses need one spaCy pipeline per language:
+#   python -m spacy download de_dep_news_trf     # German  (Phoenix-2014T)
+#   python -m spacy download zh_core_web_trf     # Chinese (CSL-Daily)
+# and, for the per-language coverage tables, en_core_web_lg, zh_core_web_lg and
+# {es,fi,fr,ja,ru,sv}_core_news_lg.
+spacy
+
+# --- LLM client -----------------------------------------------------------------
+requests             # OpenAI-compatible vLLM endpoint
+tqdm

@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Human--model agreement on the answering step: the judge performs the answerer's own task, given a passage, the question and its six options, with the key and the model's choice withheld. \emph{Reference passage} is a control: the model is correct there by construction, since every admitted item had to be answerable from its reference to pass quality control, so the column measures whether a person recovers the same answer from text that demonstrably contains it. \emph{System translation} is the task the metric performs, on real decoder output for references the judge had not seen. Subscripts are Wilson 95\% intervals; $\kappa$ is Cohen's $\kappa$ over the six options.}
+\label{tab:human_answer}
+\begin{tabular}{l|ccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{Reference passage} & \multicolumn{3}{c}{System translation} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Dataset & $n$ & Agreement & $\kappa$ & $n$ & Agreement & $\kappa$ \\
+\midrule
+  \textbf{Average both datasets} & 50 & \textbf{$100.0_{[92.9,\,100.0]}$} & \textbf{1.00} & 50 & \textbf{$92.0_{[81.2,\,96.8]}$} & \textbf{0.88} \\
+\midrule
+  Phoenix-2014T (de) & 25 & $100.0_{[86.7,\,100.0]}$ & 1.00 & 25 & $88.0_{[70.0,\,95.8]}$ & 0.85 \\
+  CSL-Daily (zh) & 25 & $100.0_{[86.7,\,100.0]}$ & 1.00 & 25 & $96.0_{[80.5,\,99.3]}$ & 0.89 \\
+\bottomrule
+\end{tabular}
+\end{table}

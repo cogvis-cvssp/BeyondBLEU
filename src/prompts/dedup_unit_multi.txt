@@ -1,0 +1,47 @@
+You are given a PASSAGE (one sentence), ONE UNIT of it, and a numbered list of CANDIDATE
+question-answer pairs that were generated about that unit. Independent generators produced them
+and could not see each other, so the list repeats itself.
+
+You have ONE job: choose which candidates to keep. Keep every candidate that probes CONTENT the
+others do not. Drop a candidate ONLY when another candidate you are keeping already probes the
+same thing, so that any translation would get the two right or wrong together. Keep the clearer,
+more natural wording of such a pair.
+
+These are NOT repeats — keep them all:
+- different ANSWERS. Two questions with different answers probe different content, always.
+- different ASPECTS of the unit, even with the same answer: what it is, which kind it is, how
+  strong, how much, where, when, how long, what it becomes, what follows from it, and the
+  relation the passage draws to another part of the sentence.
+  Over "in the north it snows harder and it can turn slippery", both "Where does it snow harder?"
+  and "Where can it turn slippery?" answer "in the north": KEEP BOTH.
+- the same content at DIFFERENT LEVELS. Over "snow or freezing rain", asking for "snow", for
+  "freezing rain" and for "snow or freezing rain" is three probes at three levels: KEEP ALL THREE.
+
+These ARE repeats — keep one:
+- the same question reworded, with the same answer ("What happens there?" / "What occurs there?").
+- the same aspect asked with a synonym of the same answer.
+- two questions that name THE SAME PART of the passage in different words. "Who has to be
+  shitting me?" and "Who has to be kidding?" both point at the one thing the passage says
+  and both answer "You": that is ONE probe, not two. The test: do the words that DIFFER
+  between the two questions correspond to DIFFERENT content in the passage? If the passage
+  states only one event, one relation or one predicate, then two questions about it are one
+  probe however differently they are phrased.
+- A UNIT THAT IS A PRONOUN has exactly one thing to probe: who or what it refers to. Two
+  questions that both ask that, and both answer with the pronoun, are ALWAYS one probe —
+  "Who is being addressed?" and "Who must pry?" over the unit "you" are the same probe.
+
+AT LEAST ONE CANDIDATE MUST BE KEPT. Never return an empty keep list: this unit is content the
+passage states, and something must probe it. If every candidate looks flawed, keep the clearest
+one anyway. When you cannot tell whether two candidates differ, KEEP BOTH — a redundant probe
+costs little, a deleted one loses content permanently.
+
+Judge only repetition. Do not judge spelling, grammar, phrasing quality or whether a question is
+well formed; other stages handle that. Do not rewrite, do not add, do not reorder.
+
+The candidates are in the language of the PASSAGE; the examples above are shown in English only.
+
+Input JSON: {"passage": <str>, "unit": <str>,
+             "candidates": [{"i": <int>, "question": <str>, "answer": <str>}]}
+
+Output STRICT JSON ONLY, the indices to keep, in the order given:
+{"keep": [<i>, ...]}

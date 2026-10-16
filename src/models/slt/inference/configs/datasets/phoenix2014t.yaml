@@ -1,0 +1,13 @@
+name: phoenix2014t
+# Raw PHOENIX-2014T frames: {data_root}/{frame_dir}/<sample_id>/, where sample ids
+# carry the split prefix (e.g. test/<video>). Override data_root per machine with
+# PHOENIX_ROOT (src/bootstrap.py sets it from site.env).
+data_root: ${PHOENIX_ROOT:data/phoenix-2014t}
+frame_dir: images
+max_frames: 300
+frame_size: [256, 256]
+input_size: [224, 224]
+
+# sltbaselines settings (train_slt.py:245).
+lang_code: de_DE              # MBartTokenizer src_lang/tgt_lang + decoder_start_token_id key
+slt_dataset_name: phoenix     # S2T_Dataset config['data']['dataset_name']

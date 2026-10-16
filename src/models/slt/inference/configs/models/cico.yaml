@@ -1,0 +1,8 @@
+name: cico
+checkpoint_path: ${CHECKPOINTS_ROOT}/cico/phoenix/best_checkpoint.pth
+mbart_path: ${CHECKPOINTS_ROOT}/mbart/phoenix/MBart_trimmed
+visual_encoder_path: ${CHECKPOINTS_ROOT}/mbart/phoenix/mytran
+checkpoint_path_csldaily: ${CHECKPOINTS_ROOT}/cico/csl/best_checkpoint.pth
+mbart_path_csldaily: ${CHECKPOINTS_ROOT}/mbart/csl/MBart_trimmed
+visual_encoder_path_csldaily: ${CHECKPOINTS_ROOT}/mbart/csl/mytran
+decoder_type: LD

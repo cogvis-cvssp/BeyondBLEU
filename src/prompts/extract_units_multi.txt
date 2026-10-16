@@ -1,0 +1,52 @@
+You are given a PASSAGE: a single sentence (a reference translation).
+
+List every SALIENT CONTENT UNIT the passage contains. A unit is a word or a short phrase COPIED
+VERBATIM from the passage — not a statement about it, not a paraphrase, not an interpretation.
+
+To find them all, work through these categories one at a time as a CHECKLIST, and ask yourself
+what the passage has of each:
+- entities: the things being talked about
+- actions: what happens, holds, or is said
+- attributes: properties and qualities
+- quantities: numbers, amounts, degrees
+- times: when, how often, how long
+- locations: where
+- relations: what ties two things together
+- negations: anything denied
+- polarity: direction of change — more vs less, will vs will not
+
+Do NOT report the categories. Output ONE FLAT LIST of the units you found, in the order they
+appear in the passage.
+
+Output STRICT JSON ONLY, no prose:
+{"units": ["<span>", "<span>", ...]}
+
+Rules:
+- COPY EACH SPAN EXACTLY as it appears in the PASSAGE — same wording, same inflection, same case,
+  same script. Never normalise a word to its dictionary form, never expand an abbreviation, never
+  add a word, never translate it.
+- Work through ALL nine categories before answering. Finding nothing for a category is a valid
+  outcome; skipping a category you have not checked is not.
+- List EVERY unit the passage contains, not just the first of a kind: a sentence with two places
+  yields two location units.
+- KEEP A PHRASE TOGETHER. A unit names one thing WITH whatever qualifies it, and must read as a
+  phrase on its own: "strong wind", "different directions", "on the mountains", "from east to
+  northeast" are ONE unit each — never split into "strong" + "wind", and never into a preposition,
+  an article and a noun.
+- Where a phrase and a word inside it are BOTH salient, list both, the phrase first:
+  "on the mountains", then "mountains". They can be probed separately.
+- List each distinct span ONCE, in reading order.
+- NEVER list these on their own: articles and determiners, pronouns, forms of "be"/"have" used as
+  copula or auxiliary, and conjunctions ("and", "or", "that", "because", "so that"). They carry
+  nothing a translation could get wrong by itself.
+- NEVER list a bare preposition ("in", "on", "from", "at", "of", "with"). A preposition belongs
+  INSIDE the phrase it governs — "on the mountains", not "on" — so if you find yourself listing
+  one alone, you have split a phrase that should have stayed whole.
+- A span must never BEGIN or END with a conjunction. Two coordinated things are either one span
+  ("sun and clouds") or one span each ("sun", "clouds") — never "and clouds".
+- A RANGE is one span, its connector included: "weak to moderate", "from east to northeast".
+  Never list the connector on its own.
+- A word that IS the content may still stand alone even if it is short: "beside", "over",
+  "between" when they carry the spatial relation themselves, and adverbs like "again", "still",
+  "also", "otherwise", "partly". A faithful translation can lose these, so they are units.
+- Do NOT interpret or bind. Which thing a property belongs to is decided later.

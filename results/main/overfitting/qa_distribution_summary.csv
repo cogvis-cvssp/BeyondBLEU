@@ -1,0 +1,15 @@
+dataset,model,n,mean_qa,pct_at_0,pct_at_1,distinct_values,pairwise_tie_rate
+phoenix,C2RL,641,55.33,11.7,19.66,102,6.5
+phoenix,CiCo,641,58.88,8.74,22.15,100,6.88
+phoenix,FLA-LLM,641,55.54,11.08,18.25,91,5.95
+phoenix,GFSLT-VLP,641,56.64,9.36,20.28,105,6.23
+phoenix,SignCL,641,56.49,10.14,20.75,108,6.49
+phoenix,SingleStream,641,66.3,5.93,25.59,103,8.02
+phoenix,POOLED,3846,58.19,9.49,21.11,155,6.64
+csl,C2RL,1175,12.3,68.51,2.64,52,47.34
+csl,CiCo,1175,28.77,38.47,6.3,59,16.46
+csl,FLA-LLM,1175,41.87,25.7,13.11,68,9.63
+csl,GFSLT-VLP,1175,24.36,46.89,6.04,61,23.25
+csl,SignCL,1175,22.4,51.32,5.62,58,27.33
+csl,SingleStream,1175,62.44,11.06,28.77,69,10.9
+csl,POOLED,7050,32.02,40.33,10.41,85,18.26

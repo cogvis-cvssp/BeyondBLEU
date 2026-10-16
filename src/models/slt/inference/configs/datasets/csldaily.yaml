@@ -1,0 +1,14 @@
+name: csldaily
+# csldaily.py uses data_root DIRECTLY as the frame img_path (the loader appends
+# <sample>/NNNNNN.jpg), so this must point at the frames_512x512 base. Override
+# per machine with CSLDAILY_ROOT (src/bootstrap.py sets it from site.env).
+data_root: ${CSLDAILY_ROOT:data/csldaily}
+# Used by the SingleStream wrapper only when data_root is the dataset root instead.
+frame_dir: sentences/frames_512x512
+max_frames: 300
+frame_size: [256, 256]
+input_size: [224, 224]
+
+# sltbaselines settings (train_slt.py:236-241, dataloader/datasets.py).
+lang_code: zh_CN              # MBartTokenizer src_lang/tgt_lang and decoder_start_token_id key
+slt_dataset_name: csl-daily   # S2T_Dataset config['data']['dataset_name']; triggers char join

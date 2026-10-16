@@ -1,0 +1,298 @@
+{
+  "phoenix": {
+    "runs": 10,
+    "passes": 60,
+    "generation": {
+      "n_ref": [
+        642,
+        0.0
+      ],
+      "admitted": [
+        5862.8,
+        31.60949224521014
+      ],
+      "candidates": [
+        10030,
+        61.1833310632888
+      ],
+      "gen_wall_s": [
+        1419.8,
+        11.267652816802618
+      ]
+    },
+    "answering": {
+      "ans_calls": [
+        5862.8,
+        31.60949224521014
+      ],
+      "ans_per_s": [
+        48.7756658485726,
+        0.11687697099189809
+      ],
+      "ans_wall_s": [
+        120.2,
+        0.7141428428542854
+      ]
+    },
+    "per_run": [
+      {
+        "log": "run01_phoenix.log",
+        "gen_wall_s": 1426,
+        "admitted": 5871,
+        "candidates": 9937,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5871,
+        "ans_wall_s": 120.16666666666667,
+        "ans_per_s": 48.857142857142854
+      },
+      {
+        "log": "run02_phoenix.log",
+        "gen_wall_s": 1418,
+        "admitted": 5903,
+        "candidates": 10086,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5903,
+        "ans_wall_s": 121.33333333333333,
+        "ans_per_s": 48.651098901098905
+      },
+      {
+        "log": "run03_phoenix.log",
+        "gen_wall_s": 1429,
+        "admitted": 5906,
+        "candidates": 10067,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5906,
+        "ans_wall_s": 121,
+        "ans_per_s": 48.8099173553719
+      },
+      {
+        "log": "run04_phoenix.log",
+        "gen_wall_s": 1438,
+        "admitted": 5870,
+        "candidates": 10076,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5870,
+        "ans_wall_s": 120.16666666666667,
+        "ans_per_s": 48.84882108183079
+      },
+      {
+        "log": "run05_phoenix.log",
+        "gen_wall_s": 1410,
+        "admitted": 5816,
+        "candidates": 10025,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5816,
+        "ans_wall_s": 119.33333333333333,
+        "ans_per_s": 48.737430167597765
+      },
+      {
+        "log": "run06_phoenix.log",
+        "gen_wall_s": 1419,
+        "admitted": 5879,
+        "candidates": 10107,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5879,
+        "ans_wall_s": 120.83333333333333,
+        "ans_per_s": 48.65379310344828
+      },
+      {
+        "log": "run07_phoenix.log",
+        "gen_wall_s": 1434,
+        "admitted": 5853,
+        "candidates": 9981,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5853,
+        "ans_wall_s": 120.16666666666667,
+        "ans_per_s": 48.70735090152566
+      },
+      {
+        "log": "run08_phoenix.log",
+        "gen_wall_s": 1412,
+        "admitted": 5852,
+        "candidates": 10046,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5852,
+        "ans_wall_s": 120.33333333333333,
+        "ans_per_s": 48.631578947368425
+      },
+      {
+        "log": "run09_phoenix.log",
+        "gen_wall_s": 1412,
+        "admitted": 5875,
+        "candidates": 10058,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5875,
+        "ans_wall_s": 119.83333333333333,
+        "ans_per_s": 49.02642559109875
+      },
+      {
+        "log": "run10_phoenix.log",
+        "gen_wall_s": 1400,
+        "admitted": 5803,
+        "candidates": 9917,
+        "n_ref": 642,
+        "passes": 6,
+        "ans_calls": 5803,
+        "ans_wall_s": 118.83333333333333,
+        "ans_per_s": 48.83309957924264
+      }
+    ]
+  },
+  "csl": {
+    "runs": 10,
+    "passes": 60,
+    "generation": {
+      "n_ref": [
+        1176,
+        0.0
+      ],
+      "admitted": [
+        7967.3,
+        40.870649615586
+      ],
+      "candidates": [
+        12372.6,
+        47.520942751591114
+      ],
+      "gen_wall_s": [
+        1319.3,
+        5.367494760127857
+      ]
+    },
+    "answering": {
+      "ans_calls": [
+        7967.3,
+        40.870649615586
+      ],
+      "ans_per_s": [
+        46.00986225219025,
+        0.20346761700672167
+      ],
+      "ans_wall_s": [
+        173.16666666666666,
+        0.8724168218868276
+      ]
+    },
+    "per_run": [
+      {
+        "log": "run01_csl.log",
+        "gen_wall_s": 1318,
+        "admitted": 7994,
+        "candidates": 12419,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7994,
+        "ans_wall_s": 173,
+        "ans_per_s": 46.20809248554913
+      },
+      {
+        "log": "run02_csl.log",
+        "gen_wall_s": 1322,
+        "admitted": 7982,
+        "candidates": 12355,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7982,
+        "ans_wall_s": 173.33333333333334,
+        "ans_per_s": 46.05
+      },
+      {
+        "log": "run03_csl.log",
+        "gen_wall_s": 1324,
+        "admitted": 8037,
+        "candidates": 12403,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 8037,
+        "ans_wall_s": 173.83333333333334,
+        "ans_per_s": 46.23394055608821
+      },
+      {
+        "log": "run04_csl.log",
+        "gen_wall_s": 1317,
+        "admitted": 7962,
+        "candidates": 12327,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7962,
+        "ans_wall_s": 172.83333333333334,
+        "ans_per_s": 46.06750241080038
+      },
+      {
+        "log": "run05_csl.log",
+        "gen_wall_s": 1325,
+        "admitted": 7999,
+        "candidates": 12444,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7999,
+        "ans_wall_s": 173.83333333333334,
+        "ans_per_s": 46.01534036433365
+      },
+      {
+        "log": "run06_csl.log",
+        "gen_wall_s": 1322,
+        "admitted": 7998,
+        "candidates": 12353,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7998,
+        "ans_wall_s": 174.16666666666666,
+        "ans_per_s": 45.92153110047847
+      },
+      {
+        "log": "run07_csl.log",
+        "gen_wall_s": 1314,
+        "admitted": 7920,
+        "candidates": 12364,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7920,
+        "ans_wall_s": 172.16666666666666,
+        "ans_per_s": 46.00193610842207
+      },
+      {
+        "log": "run08_csl.log",
+        "gen_wall_s": 1307,
+        "admitted": 7893,
+        "candidates": 12272,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7893,
+        "ans_wall_s": 171.83333333333334,
+        "ans_per_s": 45.93404461687682
+      },
+      {
+        "log": "run09_csl.log",
+        "gen_wall_s": 1325,
+        "admitted": 7937,
+        "candidates": 12410,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7937,
+        "ans_wall_s": 174.5,
+        "ans_per_s": 45.48424068767908
+      },
+      {
+        "log": "run10_csl.log",
+        "gen_wall_s": 1319,
+        "admitted": 7951,
+        "candidates": 12379,
+        "n_ref": 1176,
+        "passes": 6,
+        "ans_calls": 7951,
+        "ans_wall_s": 172.16666666666666,
+        "ans_per_s": 46.18199419167474
+      }
+    ]
+  }
+}

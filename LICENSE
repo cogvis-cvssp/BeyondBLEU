@@ -1,0 +1,38 @@
+Beyond BLEU: Research-Only License
+
+Copyright (c) 2026 Oline Ranum, Edward Fish, Simon Hadfield, Richard Bowden,
+University of Surrey. All rights reserved.
+
+1. Grant. Permission is granted, free of charge, to any person obtaining a copy of
+   this software, the released question banks and the accompanying results (the
+   "Materials") to use, copy and modify the Materials solely for non-commercial
+   research and educational purposes, subject to the conditions below.
+
+2. Conditions.
+   a. Copies or substantial portions of the Materials must retain this notice.
+   b. Publications or other works that use the Materials must cite:
+      O. Ranum, E. Fish, S. Hadfield, R. Bowden. "Beyond BLEU: A Case for Redefining
+      Sign Language Translation Benchmarks." WACV 2027.
+   c. The Materials may not be used, in whole or in part, for any commercial
+      purpose, including in a commercial product or service, or to provide a paid
+      service, without prior written permission from the copyright holders.
+   d. Redistribution of the Materials, modified or not, must be under these same
+      terms.
+
+3. Third-party components. The following are not covered by this license and remain
+   under the terms set by their authors:
+   - src/models/slt/vendor/sltbaselines/: MIT License (see its LICENSE file).
+   - src/models/slt/vendor/slrt/: code from FangyunWei/SLRT (TwoStreamNetwork),
+     copyright its authors, included unmodified except where its README states, only
+     to provide an inference path for one of the evaluated systems.
+   - Benchmarks, model weights and LLMs used with the Materials (Phoenix-2014T,
+     CSL-Daily, WMT, OpusParcus, PAWS-X, Qwen2.5 and the SLT checkpoints) are
+     governed by their own licenses, which users must obtain and follow.
+
+4. Disclaimer. THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+   SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+   OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OR OTHER DEALINGS IN THE
+   MATERIALS.

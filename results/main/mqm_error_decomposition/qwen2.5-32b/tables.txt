@@ -1,0 +1,127 @@
+======================================================================================================================
+MQM ERROR DECOMPOSITION: what does each metric actually track? (2020-2024)
+======================================================================================================================
+Spearman rho against MQM error SEVERITY (|score|, larger = worse); metric
+columns are error magnitudes (bleu_err = 100-BLEU, qa_err = 1-QA), so a
+POSITIVE rho always means the metric agrees with the human annotators.
+MT systems only; human refs excluded from the grids, retained in view 3.
+
+VIEW 1: THE 2x2 DIAGONAL (segment level)
+  QA's ABSENT rate should track human OMISSION; its WRONG rate should
+  track human MISTRANSLATION -- each more strongly than the other.
+  dataset             n  abs~omis  abs~mist   wr~mist   wr~omis   diag
+  --------------------------------------------------------------------
+  wmt20.en-de      9912    +0.075    +0.104    +0.141    +0.047  False
+  wmt20.zh-en     15984    +0.101    +0.279    +0.224    +0.092  False
+  wmt21.en-de      4216    +0.025    +0.020    +0.034    +0.017   True
+  ted.en-de        4224    -0.006    +0.059    +0.068    +0.029  False
+  wmt21.zh-en      5200    +0.049    +0.184    +0.148    +0.021  False
+  ted.zh-en        4216    +0.033    +0.079    +0.053    +0.052  False
+  wmt22.en-de     14421    +0.059    +0.190    +0.151    +0.021  False
+  wmt22.en-ru     15743    +0.065    +0.187    +0.125    +0.075  False
+  wmt22.en-zh     24396    +0.063    +0.182    +0.161    +0.058  False
+  wmt22.zh-en     20614    +0.106    +0.207    +0.154    +0.048  False
+  wmt23.en-de      5038    +0.227    +0.133    +0.154    +0.124   True
+  wmt23.he-en      9009    +0.205    +0.278    +0.130    +0.106  False
+  wmt23.zh-en     16352    +0.136    +0.144    +0.141    +0.073  False
+  wmt24.en-de      8056    +0.067    +0.143    +0.143    +0.044  False
+  wmt24.en-es      8610    +0.040    +0.136    +0.110    +0.037  False
+  wmt24.ja-zh      7756    +0.123    +0.284    +0.185    +0.043  False
+  --------------------------------------------------------------------
+  diagonal holds in 2/16 datasets
+
+VIEW 2: CONTENT vs SURFACE DISSOCIATION (segment level, robust n)
+  dataset             n |    QA_err vs  content  surface |   BLEU_err vs  content  surface | verdict
+  ------------------------------------------------------------------------------------------------
+  wmt20.en-de      9912 |                +0.173   +0.076 |                 +0.139   +0.152 | QA>BLEU on content, BLEU>QA on surface
+  wmt20.zh-en     15984 |                +0.330   +0.077 |                 +0.270   +0.133 | QA>BLEU on content, BLEU>QA on surface
+  wmt21.en-de      4216 |                +0.041   +0.040 |                 +0.067   +0.068 | BLEU>QA on content, BLEU>QA on surface
+  ted.en-de        4224 |                +0.088   +0.064 |                 +0.091   +0.097 | BLEU>QA on content, BLEU>QA on surface
+  wmt21.zh-en      5200 |                +0.218   +0.034 |                 +0.239   +0.099 | BLEU>QA on content, BLEU>QA on surface
+  ted.zh-en        4216 |                +0.085   +0.011 |                 +0.087   +0.048 | BLEU>QA on content, BLEU>QA on surface
+  wmt22.en-de     14421 |                +0.209   +0.050 |                 +0.207   +0.135 | QA>BLEU on content, BLEU>QA on surface
+  wmt22.en-ru     15743 |                +0.217   +0.087 |                 +0.166   +0.109 | QA>BLEU on content, BLEU>QA on surface
+  wmt22.en-zh     24396 |                +0.221   +0.029 |                 +0.226   +0.123 | BLEU>QA on content, BLEU>QA on surface
+  wmt22.zh-en     20614 |                +0.257   -0.000 |                 +0.213   +0.069 | QA>BLEU on content, BLEU>QA on surface
+  wmt23.en-de      5038 |                +0.203   +0.094 |                 +0.162   +0.109 | QA>BLEU on content, BLEU>QA on surface
+  wmt23.he-en      9009 |                +0.357   +0.039 |                 +0.248   +0.074 | QA>BLEU on content, BLEU>QA on surface
+  wmt23.zh-en     16352 |                +0.210   +0.009 |                 +0.117   +0.020 | QA>BLEU on content, BLEU>QA on surface
+  wmt24.en-de      8056 |                +0.189   +0.034 |                 +0.131   +0.044 | QA>BLEU on content, BLEU>QA on surface
+  wmt24.en-es      8610 |                +0.155   +0.048 |                 +0.175   +0.063 | BLEU>QA on content, BLEU>QA on surface
+  wmt24.ja-zh      7756 |                +0.333   -0.012 |                 +0.312   +0.011 | QA>BLEU on content, BLEU>QA on surface
+  ------------------------------------------------------------------------------------------------
+  QA beats BLEU on CONTENT in 10/16 datasets; BLEU beats QA on SURFACE in 16/16
+
+VIEW 3: MT vs HUMAN REFERENCE (the reference-divergence pathology)
+  Expert MQM rates the human references BEST (lowest severity). Does each
+  metric agree? BLEU frequently does not.
+  dataset       group       n_sys  MQM sev  BLEU-4    QA%  absent%  wrong%
+  --------------------------------------------------------------------------
+  wmt20.en-de   MT              7    2.675   34.73   94.3      2.4     3.3
+                human ref       2    1.161   22.05   93.1      2.4     4.5
+                -> BLEU INVERTS: refs better by MQM (1.16 vs 2.67) but LOWER BLEU (22.05 vs 34.73); QA 93.1 vs 94.3
+  wmt20.zh-en   MT              8    5.496   34.13   89.4      6.9     3.7
+                human ref       1    3.776   23.12   87.9      7.2     4.8
+                -> BLEU INVERTS: refs better by MQM (3.78 vs 5.50) but LOWER BLEU (23.12 vs 34.13); QA 87.9 vs 89.4
+  wmt21.en-de   MT              8    1.419   28.31   92.5      3.0     4.6
+                human ref       3    0.677   25.67   92.3      2.8     4.9
+                -> BLEU INVERTS: refs better by MQM (0.68 vs 1.42) but LOWER BLEU (25.67 vs 28.31); QA 92.3 vs 92.5
+  ted.en-de     MT              8    1.544   28.96   88.7      5.4     5.9
+  wmt21.zh-en   MT              8    5.216   31.62   89.2      7.0     3.7
+                human ref       1    4.440   28.80   89.5      6.4     4.1
+                -> BLEU INVERTS: refs better by MQM (4.44 vs 5.22) but LOWER BLEU (28.80 vs 31.62); QA 89.5 vs 89.2
+  ted.zh-en     MT              8    2.334   26.24   84.8      9.8     5.4
+                human ref       1    0.429   26.94   86.4      8.4     5.2
+  wmt22.en-de   MT             11    1.530   34.78   90.9      4.8     4.3
+                human ref       1    0.938   33.34   91.2      4.5     4.3
+                -> BLEU INVERTS: refs better by MQM (0.94 vs 1.53) but LOWER BLEU (33.34 vs 34.78); QA 91.2 vs 90.9
+  wmt22.en-ru   MT             13    3.273   30.57   88.1      6.9     5.0
+  wmt22.en-zh   MT             12    2.242   54.71   92.6      5.1     2.2
+  wmt22.zh-en   MT             11    3.486   25.96   84.7     10.1     5.2
+                human ref       1    2.059   42.00   89.7      6.2     4.1
+  wmt23.en-de   MT             11    7.588   38.69   92.1      3.9     4.1
+  wmt23.he-en   MT             11    2.392   45.66   87.7      8.9     3.4
+  wmt23.zh-en   MT             14    4.160   21.70   81.1     11.9     7.0
+  wmt24.en-de   MT             17    3.446   29.05   87.2      6.5     6.3
+                human ref       1    2.116   27.46   88.0      5.6     6.4
+                -> BLEU INVERTS: refs better by MQM (2.12 vs 3.45) but LOWER BLEU (27.46 vs 29.05); QA 88.0 vs 87.2
+  wmt24.en-es   MT             14    1.095   40.35   91.0      4.6     4.5
+  wmt24.ja-zh   MT             14    2.907   29.54   82.1     11.4     6.5
+  --------------------------------------------------------------------------
+  BLEU contradicts MQM about MT-vs-human in 6/8 datasets with rated human references
+
+CAVEATS: total-MQM correlations are NOT headlined (total MQM is dominated
+by fluency/style mass, so it tests neither claim). System-level grids in
+results.json are small-n (7-19 systems, SE ~ +-0.25 on tau) -- indicative only.
+======================================================================================================================
+
+\begin{table*}[!t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{QA (as error rate)} & \multicolumn{3}{c}{BLEU-4 (as error rate)} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Dataset & $n$ & Content & Surface & Mistr. & Content & Surface & Mistr. & Diag. \\
+\midrule
+wmt20.en-de & 9912 & +0.173 & +0.076 & +0.163 & +0.139 & +0.152 & +0.122 & no \\
+wmt20.zh-en & 15984 & +0.330 & +0.077 & +0.319 & +0.270 & +0.133 & +0.267 & no \\
+wmt21.en-de & 4216 & +0.041 & +0.040 & +0.028 & +0.067 & +0.068 & +0.063 & yes \\
+ted.en-de & 4224 & +0.088 & +0.064 & +0.077 & +0.091 & +0.097 & +0.088 & no \\
+wmt21.zh-en & 5200 & +0.218 & +0.034 & +0.209 & +0.239 & +0.099 & +0.238 & no \\
+ted.zh-en & 4216 & +0.085 & +0.011 & +0.079 & +0.087 & +0.048 & +0.079 & no \\
+wmt22.en-de & 14421 & +0.209 & +0.050 & +0.210 & +0.207 & +0.135 & +0.192 & no \\
+wmt22.en-ru & 15743 & +0.217 & +0.087 & +0.200 & +0.166 & +0.109 & +0.137 & no \\
+wmt22.en-zh & 24396 & +0.221 & +0.029 & +0.225 & +0.226 & +0.123 & +0.229 & no \\
+wmt22.zh-en & 20614 & +0.257 & -0.000 & +0.229 & +0.213 & +0.069 & +0.203 & no \\
+wmt23.en-de & 5038 & +0.203 & +0.094 & +0.161 & +0.162 & +0.109 & +0.115 & yes \\
+wmt23.he-en & 9009 & +0.357 & +0.039 & +0.287 & +0.248 & +0.074 & +0.200 & no \\
+wmt23.zh-en & 16352 & +0.210 & +0.009 & +0.160 & +0.117 & +0.020 & +0.087 & no \\
+wmt24.en-de & 8056 & +0.189 & +0.034 & +0.172 & +0.131 & +0.044 & +0.121 & no \\
+wmt24.en-es & 8610 & +0.155 & +0.048 & +0.138 & +0.175 & +0.063 & +0.157 & no \\
+wmt24.ja-zh & 7756 & +0.333 & -0.012 & +0.299 & +0.312 & +0.011 & +0.263 & no \\
+\bottomrule
+\end{tabular}
+\caption{Spearman correlation of each metric with MQM error-type severity, segment level, MT systems only. Both metrics are oriented as error magnitudes so a positive value means agreement with the human annotators. \emph{Diag.} reports whether the predicted 2$\times$2 diagonal holds: QA's \emph{absent} rate tracking human \emph{omission} and its \emph{wrong} rate tracking \emph{mistranslation}, each above the mismatched pairing. Correlations against total MQM are in the supplementary material; total MQM is dominated by fluency and style mass and tests neither claim.}
+\label{tab:error_category_correlations}
+\end{table*}

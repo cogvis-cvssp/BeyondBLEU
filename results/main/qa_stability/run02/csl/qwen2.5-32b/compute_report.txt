@@ -1,0 +1,25 @@
+====================================================================================
+COMPUTATIONAL COST REPORT
+====================================================================================
+LLM: qwen2.5-32b   backend: vllm
+
+HARDWARE
+  GPU[0]: NVIDIA GeForce RTX 5090  (32 GiB, compute 12.0)
+  accelerators: 1   interconnect: N/A (single accelerator)
+  GPU driver: 590.48.01   CUDA (driver): 13.1
+  CPU: Intel(R) Core(TM) Ultra 9 285   logical cores: 24   RAM: 62.3 GiB
+
+COMPUTE
+  wall-clock: 2362.85 s (0.6563 h)   devices used: 1   GPU-hours: 0.6563
+
+INFERENCE (LLM requests, client-side)
+  requests this run: 100302 new   concurrency: 48
+  throughput: 42.45 req/s   amortized latency: 1.131 s/req
+
+SOFTWARE
+  python: 3.9.23   platform: Linux-6.8.0-110-generic-x86_64-with-glibc2.35
+  packages: torch=2.8.0, transformers=4.55.0, sacrebleu=2.6.0, scipy=1.13.1, numpy=1.26.4, requests=2.32.4, tqdm=4.67.1
+  packages not installed in this env: vllm
+  CUDA runtime (torch): 12.8   cuDNN: 91002   NCCL: 2.27.3
+  nvcc: None   compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+====================================================================================

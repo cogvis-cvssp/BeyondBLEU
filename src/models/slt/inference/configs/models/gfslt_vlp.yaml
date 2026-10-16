@@ -1,0 +1,16 @@
+name: gfslt_vlp
+checkpoint_path: ${CHECKPOINTS_ROOT}/gfslt_vlp/phoenix/best_checkpoint.pth
+mbart_path: ${CHECKPOINTS_ROOT}/mbart/phoenix/MBart_trimmed
+visual_encoder_path: ${CHECKPOINTS_ROOT}/mbart/phoenix/mytran
+# CSL-Daily wiring: gfslt_vlp_wrapper switches to these keys when
+# dataset_cfg.name == "csldaily".
+checkpoint_path_csldaily: ${CHECKPOINTS_ROOT}/gfslt_vlp/csl/best_checkpoint.pth
+mbart_path_csldaily: ${CHECKPOINTS_ROOT}/mbart/csl/MBart_trimmed
+visual_encoder_path_csldaily: ${CHECKPOINTS_ROOT}/mbart/csl/mytran
+# decoder_type controls the mBART architecture built by sltbaselines models.py:
+#   LD   = 3 encoder + 3 decoder layers (uses mytran/config.json), ~115M params
+#   LLMD = 3 encoder + 12 decoder layers (uses LLMD_config.json), ~270M params
+# This checkpoint has 114.835M parameters, so LD.
+decoder_type: LD
+# Refuse to load if the checkpoint covers <95% of the model's parameters.
+min_load_fraction: 0.95

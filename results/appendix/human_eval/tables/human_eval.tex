@@ -1,0 +1,38 @@
+\begin{table*}[!t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Human evaluation of the question-generation pipeline by one judge. Each dataset is capped at its first 100 judged spans and 50 judged questions and items, in annotation order, so every corpus carries equal weight in the pooled column. Subscripts are Wilson 95\% intervals: for a rate that should be high ($\uparrow$) the lower bound is the conservative reading, for one that should be low ($\downarrow$) the upper bound is. Each block states its own denominator, since spans, content words, questions and items are four different bases. \emph{Usable} deliberately excludes whether a question is anchored on its own unit, which is a property of the extracted span rather than of the question; that code is reported separately.}
+\label{tab:human_eval}
+\begin{tabular}{l|c|cccc}
+\toprule
+Check & \textbf{All} & Phoenix (de) & CSL (zh) & OPUS-P (en) & WMT23 (zh-en) \\
+\midrule
+\multicolumn{6}{l}{\textbf{Content-unit extraction}} \\
+\cmidrule(l){1-6}
+  spans judged & \textbf{400} & 100 & 100 & 100 & 100 \\
+  Grounding $\uparrow$ & \textbf{$100.0_{[99.0,\,100.0]}$} & $100.0_{[96.3,\,100.0]}$ & $100.0_{[96.3,\,100.0]}$ & $100.0_{[96.3,\,100.0]}$ & $100.0_{[96.3,\,100.0]}$ \\
+  Excess $\downarrow$ & \textbf{$5.0_{[3.3,\,7.6]}$} & $8.0_{[4.1,\,15.0]}$ & $6.0_{[2.8,\,12.5]}$ & $5.0_{[2.2,\,11.2]}$ & $1.0_{[0.2,\,5.4]}$ \\
+  reference content words & \textbf{793} & 139 & 244 & 134 & 276 \\
+  Missed $\downarrow$ & \textbf{$0.9_{[0.4,\,1.8]}$} & $0.0_{[0.0,\,2.7]}$ & $0.4_{[0.1,\,2.3]}$ & $3.0_{[1.2,\,7.4]}$ & $0.7_{[0.2,\,2.6]}$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{Question generation}} \\
+\cmidrule(l){1-6}
+  questions judged & \textbf{200} & 50 & 50 & 50 & 50 \\
+  Usable $\uparrow$ & \textbf{$96.0_{[92.3,\,98.0]}$} & $98.0_{[89.5,\,99.6]}$ & $94.0_{[83.8,\,97.9]}$ & $96.0_{[86.5,\,98.9]}$ & $96.0_{[86.5,\,98.9]}$ \\
+  Answerable $\uparrow$ & \textbf{$98.0_{[95.0,\,99.2]}$} & $100.0_{[92.9,\,100.0]}$ & $94.0_{[83.8,\,97.9]}$ & $100.0_{[92.9,\,100.0]}$ & $98.0_{[89.5,\,99.6]}$ \\
+  Grounded binding $\uparrow$ & \textbf{$98.5_{[95.7,\,99.5]}$} & $100.0_{[92.9,\,100.0]}$ & $94.0_{[83.8,\,97.9]}$ & $100.0_{[92.9,\,100.0]}$ & $100.0_{[92.9,\,100.0]}$ \\
+  Well formed $\uparrow$ & \textbf{$96.5_{[93.0,\,98.3]}$} & $98.0_{[89.5,\,99.6]}$ & $94.0_{[83.8,\,97.9]}$ & $96.0_{[86.5,\,98.9]}$ & $98.0_{[89.5,\,99.6]}$ \\
+  Anchored on its own unit $\uparrow$ & \textbf{$98.0_{[95.0,\,99.2]}$} & $96.0_{[86.5,\,98.9]}$ & $98.0_{[89.5,\,99.6]}$ & $98.0_{[89.5,\,99.6]}$ & $100.0_{[92.9,\,100.0]}$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{Answer options}} \\
+\cmidrule(l){1-6}
+  items judged & \textbf{200} & 50 & 50 & 50 & 50 \\
+  Guessable closed book $\downarrow$ & \textbf{$15.0_{[10.7,\,20.6]}$} & $16.0_{[8.3,\,28.5]}$ & $14.0_{[7.0,\,26.2]}$ & $14.0_{[7.0,\,26.2]}$ & $16.0_{[8.3,\,28.5]}$ \\
+  Item validity $\uparrow$ & \textbf{$98.0_{[95.0,\,99.2]}$} & $94.0_{[83.8,\,97.9]}$ & $100.0_{[92.9,\,100.0]}$ & $100.0_{[92.9,\,100.0]}$ & $98.0_{[89.5,\,99.6]}$ \\
+  Key correct $\uparrow$ & \textbf{$99.5_{[97.2,\,99.9]}$} & $100.0_{[92.9,\,100.0]}$ & $100.0_{[92.9,\,100.0]}$ & $98.0_{[89.5,\,99.6]}$ & $100.0_{[92.9,\,100.0]}$ \\
+  Sound distractors $\uparrow$ & \textbf{$95.8_{[94.1,\,96.9]}$} & $95.0_{[91.0,\,97.3]}$ & $97.5_{[94.3,\,98.9]}$ & $98.5_{[95.7,\,99.5]}$ & $92.0_{[87.4,\,95.0]}$ \\
+  Clean item $\uparrow$ & \textbf{$90.5_{[85.6,\,93.8]}$} & $88.0_{[76.2,\,94.4]}$ & $94.0_{[83.8,\,97.9]}$ & $94.0_{[83.8,\,97.9]}$ & $86.0_{[73.8,\,93.0]}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

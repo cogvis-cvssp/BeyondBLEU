@@ -1,0 +1,29 @@
+========================================================================================================
+PARAPHRASE-INVARIANCE STATISTICS  (BLEU-4 on 0-100, QA in %; lower NSR / higher SNR = more invariant)
+========================================================================================================
+  Dataset  Metric    Para mu  Para sd     CV   Floor      Gap     SNR     NSR      d
+  WMT19    BLEU-4      18.05     7.69  0.403    1.56    16.49    2.14   0.466   1.71
+  WMT19    QA          86.46     6.86  0.096    0.71    85.75   12.50   0.080   2.08
+--------------------------------------------------------------------------------------------------------
+  WMT21    BLEU-4      32.71     9.98  0.313    1.52    31.19    3.13   0.320   1.85
+  WMT21    QA          92.47     3.99  0.047    0.65    91.82   23.01   0.043   2.10
+--------------------------------------------------------------------------------------------------------
+  [WMT19] per-group within-SD lower for QA in 58% of 1987 groups; Wilcoxon p=1.08e-08
+  [WMT21] per-group within-SD lower for QA in 77% of 988 groups; Wilcoxon p=4.74e-73
+
+\begin{table}[!h]
+\centering
+\caption{Paraphrase-invariance statistics. Paraphrase = equivalent renderings scored against the group's medoid rendering (the one with the highest mean BLEU-4 to the others); Floor = out-of-group renderings against in-group source. CV is the mean of the per-group $\sigma_g/\mu_g$; SNR $=\Delta/\bar\sigma$ and NSR $=\bar\sigma/\Delta$ use the aggregate gap.}
+\label{tab:validation}
+\begin{tabular}{llcccccccc}
+\toprule
+Dataset & Metric & Paraphrase $\bar\mu$ & Paraphrase $\bar\sigma$ & CV & Floor $\bar f$ & Gap $\Delta$ & SNR & NSR & $d$ \\
+\midrule
+WMT19 & BLEU-4 & 18.05 & 7.69 & 0.403 & 1.56 & 16.49 & 2.14 & 0.466 & 1.71 \\
+WMT19 & QA & 86.5\% & 6.9\% & 0.096 & 0.7\% & 85.8\% & \textbf{12.5} & \textbf{0.080} & 2.08 \\
+\midrule
+WMT21 & BLEU-4 & 32.71 & 9.98 & 0.313 & 1.52 & 31.19 & 3.13 & 0.320 & 1.85 \\
+WMT21 & QA & 92.5\% & 4.0\% & 0.047 & 0.7\% & 91.8\% & \textbf{23.0} & \textbf{0.043} & 2.10 \\
+\bottomrule
+\end{tabular}
+\end{table}

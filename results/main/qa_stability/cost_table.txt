@@ -1,0 +1,10 @@
+Tab. cost: mean ± population SD across runs
+root: results/main/qa_stability
+
+Generation      N_ref          |Q|     wall (s)         GPU-h
+Phoenix-2014T     642    5863 ± 32    1420 ± 11   0.394 ±0.003   candidates 10,030 ±61  (10 runs)
+CSL-Daily        1176    7967 ± 41    1319 ±  5   0.366 ±0.001   candidates 12,373 ±48  (10 runs)
+
+Answering       calls        ans/s     wall (s)         GPU-h
+Phoenix-2014T    5863    48.8 ±0.1     120 ±  1   0.033 ±0.000   (60 passes)
+CSL-Daily        7967    46.0 ±0.2     173 ±  1   0.048 ±0.000   (60 passes)

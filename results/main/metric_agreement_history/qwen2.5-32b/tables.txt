@@ -1,0 +1,163 @@
+==============================================================================================================================
+BLEU-4 vs QA AGREEMENT: WMT 2011-2024 (metric-vs-metric; NO human labels)
+==============================================================================================================================
+seg = over all (system x segment) instances. sys = over per-system means (small n, noisy per set).
+pair% = per-segment pairwise ranking agreement, ties excluded (tie% shown). sysSD = spread across
+systems = how much room each metric has to rank at all (low = saturated).
+
+QA outcomes split three ways (they sum to 100): pres% = fact preserved (the QA score itself);
+absent% = the LLM answered 'not stated', i.e. the fact was DROPPED -> an omission signal;
+wrong% = the LLM picked a different content option, i.e. the fact was CHANGED -> a substitution signal.
+The 'clean' columns repeat seg tau / pair% over artefact-free systems only (lowercased or still-
+tokenised submissions are flagged, never dropped; 'fl' counts them).
+
+test set             yr     era  segs sys fl   inst   BLEU  pres% absent% wrong% seg rho seg tau sys tau  pair%  tie% |clean tau  pair%
+------------------------------------------------------------------------------------------------------------------------------
+newstest2011.de-en 2011 archive   249  26  1   6474  17.00   80.8    10.4    8.8   0.198   0.139  -0.074   54.6  58.8      0.138   54.9
+newstest2011.en-de 2011 archive   250  35  4   8750  12.68   80.4     8.9   10.7   0.242   0.167   0.156   57.2  60.5      0.170   57.3
+newstest2011.en-es 2011 archive   250  23  1   5750  24.96   85.9     6.7    7.4   0.321   0.232   0.345   56.4  65.6      0.234   56.1
+newstest2012.cs-en 2012 archive   248   6  0   1488  18.20   78.4    11.9    9.7   0.294   0.206   0.333   54.6  54.6          -      -
+newstest2012.de-en 2012 archive   248  15  1   3720  19.25   81.0     9.6    9.4   0.288   0.205  -0.019   56.8  55.8      0.200   57.2
+newstest2012.en-de 2012 archive   248  17  1   4216  14.84   80.9     8.1   11.0   0.290   0.199   0.173   56.5  65.3      0.200   56.1
+newstest2012.en-es 2012 archive   248  13  0   3224  25.86   87.2     5.6    7.2   0.404   0.294   0.227   60.7  69.2          -      -
+newstest2013.cs-en 2013 archive   250  12  0   3000  21.47   84.0     9.3    6.6   0.241   0.174   0.485   61.6  65.4          -      -
+newstest2013.de-en 2013 archive   250  23  0   5750  21.63   83.2     9.7    7.1   0.284   0.203  -0.071   59.1  61.3          -      -
+newstest2013.en-de 2013 archive   250  21  0   5250  17.49   83.1     7.9    9.0   0.207   0.146   0.171   57.9  63.9          -      -
+newstest2013.en-es 2013 archive   249  18  0   4482  24.75   87.8     5.4    6.7   0.311   0.229   0.242   59.0  71.0          -      -
+newstest2013.en-ru 2013 archive   249  18  0   4482  16.91   84.7     8.2    7.1   0.171   0.122   0.393   60.6  67.3          -      -
+newstest2013.ru-en 2013 archive   250  23  0   5750  20.07   84.7     8.1    7.2   0.240   0.173  -0.115   57.2  61.6          -      -
+newstest2014.cs-en 2014 archive   250   5  0   1250  25.12   84.3     9.8    5.9   0.329   0.238   0.800   59.4  60.2          -      -
+newstest2014.de-en 2014 archive   250  13  0   3250  23.58   85.0     8.8    6.2   0.314   0.228  -0.077   59.8  60.8          -      -
+newstest2014.en-de 2014 archive   250  17  0   4250  17.90   87.0     5.8    7.2   0.311   0.224   0.162   61.1  62.6          -      -
+newstest2014.en-ru 2014 archive   250   9  0   2250  24.00   90.4     4.6    5.0   0.316   0.231   0.222   61.2  64.0          -      -
+newstest2014.ru-en 2014 archive   250  13  0   3250  24.85   87.8     6.5    5.6   0.215   0.155  -0.205   58.1  56.5          -      -
+newstest2015.cs-en 2015 archive   248   7  1   1736  20.81   79.3    12.9    7.8   0.284   0.200   0.048   62.4  53.9      0.194   60.0
+newstest2015.de-en 2015 archive   249  13  0   3237  22.86   84.0     9.3    6.7   0.233   0.167   0.103   58.4  58.0          -      -
+newstest2015.en-de 2015 archive   249  16  1   3984  18.81   85.0     6.5    8.5   0.218   0.156  -0.117   58.1  58.0      0.152   57.7
+newstest2015.en-ru 2015 archive   250   8  0   2000  21.64   88.6     5.7    5.7   0.237   0.171   0.357   60.3  61.3          -      -
+newstest2015.ru-en 2015 archive   250  12  0   3000  24.21   85.2     9.0    5.9   0.224   0.162  -0.091   59.5  58.0          -      -
+newstest2016.cs-en 2016 archive   250  12  0   3000  24.20   82.5    11.5    6.1   0.300   0.218   0.303   59.9  64.2          -      -
+newstest2016.de-en 2016 archive   249  10  0   2490  30.62   86.2     8.5    5.3   0.369   0.271  -0.244   61.2  60.6          -      -
+newstest2016.en-de 2016 archive   249  15  0   3735  27.66   86.5     6.3    7.3   0.328   0.237  -0.067   58.7  61.3          -      -
+newstest2016.en-ru 2016 archive   250  12  0   3000  21.04   87.7     6.2    6.1   0.278   0.199   0.151   62.5  62.4          -      -
+newstest2016.ru-en 2016 archive   248  10  0   2480  23.48   85.4     8.1    6.5   0.294   0.213  -0.244   59.3  56.7          -      -
+newstest2017.cs-en 2017 archive   250   4  0   1000  24.48   82.4    11.8    5.7   0.353   0.255   0.667   59.5  59.5          -      -
+newstest2017.de-en 2017 archive   249  11  0   2739  27.32   85.8     9.1    5.1   0.267   0.194   0.455   62.9  59.9          -      -
+newstest2017.en-de 2017 archive   250  16  0   4000  21.69   86.0     6.3    7.7   0.207   0.147   0.109   56.9  64.6          -      -
+newstest2017.en-ru 2017 archive   250   9  0   2250  23.45   87.4     6.7    5.8   0.226   0.165   0.389   63.6  61.0          -      -
+newstest2017.en-zh 2017 archive   250  11  0   2750  26.87   82.2    11.7    6.2   0.415   0.301   0.455   64.1  49.4          -      -
+newstest2017.ru-en 2017 archive   249   9  0   2241  28.64   86.4     8.4    5.2   0.265   0.195   0.056   60.8  56.0          -      -
+newstest2017.zh-en 2017 archive   250  16  2   4000  20.64   75.2    17.1    7.7   0.358   0.255   0.350   61.3  42.2      0.247   59.5
+newstest2018.cs-en 2018 archive   248   5  0   1240  26.98   83.8    10.0    6.2   0.420   0.307   0.800   65.2  64.2          -      -
+newstest2018.de-en 2018 archive   250  16  0   4000  37.19   87.8     7.5    4.7   0.387   0.288   0.783   73.4  58.1          -      -
+newstest2018.en-de 2018 archive   250  15  0   3750  37.72   91.6     3.5    5.0   0.338   0.252   0.638   68.3  64.8          -      -
+newstest2018.en-ru 2018 archive   250   9  0   2250  23.86   90.0     5.1    4.9   0.187   0.136   0.444   62.0  66.7          -      -
+newstest2018.en-zh 2018 archive   249  13  1   3237  32.72   88.4     6.5    5.1   0.258   0.188   0.487   66.1  58.6      0.189   65.8
+newstest2018.ru-en 2018 archive   250   6  0   1500  26.58   88.4     6.6    5.1   0.190   0.138   0.200   60.3  60.7          -      -
+newstest2018.zh-en 2018 archive   249  11  0   2739  21.77   83.0    10.0    7.0   0.307   0.216   0.636   62.7  52.0          -      -
+newstest2019.de-en 2019 archive   249  16  0   3984  35.02   88.3     7.2    4.5   0.206   0.154   0.717   63.5  65.5          -      -
+newstest2019.en-de 2019 archive   249  22  1   5478  35.65   90.7     4.1    5.2   0.282   0.209   0.628   68.8  67.1      0.178   63.2
+newstest2019.en-ru 2019 archive   250  12  1   3000  25.93   88.8     5.3    5.9   0.262   0.189   0.727   61.3  62.5      0.186   62.0
+newstest2019.en-zh 2019 archive   250  12  2   3000  31.71   85.6     9.0    5.4   0.253   0.185   0.424   62.1  59.1      0.191   62.5
+newstest2019.ru-en 2019 archive   249  14  1   3486  33.23   88.8     7.0    4.2   0.270   0.201   0.824   65.5  63.3      0.202   65.8
+newstest2019.zh-en 2019 archive   250  14  1   3500  29.77   83.9    10.1    6.0   0.419   0.300   0.670   72.5  50.4      0.268   68.1
+------------------------------------------------------------------------------------------------------------------------------   <- era break: archive (all systems, no labels) | MQM (rated subset, typed labels)
+wmt20.en-de        2020     mqm   250   9  0   2250  32.75   93.8     1.9    4.2   0.294   0.215   0.500   62.9  72.6          -      -
+wmt20.zh-en        2020     mqm   250   9  0   2250  32.33   89.8     5.5    4.7   0.357   0.265   0.278   63.6  68.9          -      -
+ted.en-de          2021     mqm   246   8  0   1968  29.58   88.9     3.9    7.1   0.300   0.221   0.357   67.8  81.7          -      -
+wmt21.en-de        2021     mqm   250  11  0   2750  28.30   92.5     2.7    4.8   0.200   0.148   0.345   63.3  75.1          -      -
+ted.zh-en          2021     mqm   247   9  0   2223  26.90   85.7     8.0    6.4   0.332   0.248   0.111   64.3  79.9          -      -
+wmt21.zh-en        2021     mqm   250   9  0   2250  30.95   90.7     4.9    4.4   0.270   0.199   0.389   57.0  70.8          -      -
+wmt22.en-de        2022     mqm   250  12  0   3000  32.86   91.9     3.5    4.5   0.185   0.139   0.515   62.4  74.7          -      -
+wmt22.en-ru        2022     mqm   249  13  0   3237  29.65   89.0     5.8    5.2   0.285   0.209   0.477   68.3  71.3          -      -
+wmt22.en-zh        2022     mqm   249  12  0   2988  55.63   93.5     3.3    3.2   0.341   0.267   0.515   67.9  76.2          -      -
+wmt22.zh-en        2022     mqm   249  12  0   2988  27.41   85.5     7.3    7.1   0.321   0.236   0.364   65.8  60.9          -      -
+wmt23.en-de        2023     mqm   248  11  0   2728  37.13   91.4     3.5    5.1   0.278   0.208   0.455   73.4  69.5          -      -
+wmt23.he-en        2023     mqm   242  11  0   2662  46.20   88.8     7.3    3.9   0.453   0.345   0.782   77.9  59.1          -      -
+wmt23.zh-en        2023     mqm   249  14  0   3486  21.34   79.5    11.3    9.3   0.340   0.252   0.758   68.3  60.2          -      -
+wmt24.en-de        2024     mqm   243  18  0   4372  27.70   86.4     4.9    8.7   0.348   0.255   0.386   67.4  63.1          -      -
+wmt24.en-es        2024     mqm   247  14  0   3458  40.20   91.9     2.9    5.2   0.243   0.179   0.472   69.1  72.4          -      -
+wmt24.ja-zh        2024     mqm   247  14  0   3458  28.14   81.3     9.9    8.8   0.566   0.416   0.714   71.0  47.2          -      -
+------------------------------------------------------------------------------------------------------------------------------
+  segment-level BLEU-QA agreement spans tau +0.122 .. +0.416 over 64 test sets
+  of all QA failures, 53% on average are ABSENT (content dropped) rather than WRONG (content changed)
+  NOTE the two eras are different kinds of sample: pre-2020 covers ALL submitted systems,
+  2020+ only the MQM-rated subset. Compare within an era before comparing across the break.
+==============================================================================================================================
+
+\begin{table*}[!t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Test set & Era & $n_{\mathrm{sys}}$ & BLEU-4 & Pres.\% & Abs.\% & Wrong\% & $\rho_{\mathrm{seg}}$ & $\tau_{\mathrm{seg}}$ & $\tau_{\mathrm{sys}}$ & Pair.\% \\
+\midrule
+newstest2011.de-en & archive & 26 & 17.00 & 80.8 & 10.4 & 8.8 & 0.198 & 0.139 & -0.074 & 54.6 \\
+newstest2011.en-de & archive & 35 & 12.68 & 80.4 & 8.9 & 10.7 & 0.242 & 0.167 & 0.156 & 57.2 \\
+newstest2011.en-es & archive & 23 & 24.96 & 85.9 & 6.7 & 7.4 & 0.321 & 0.232 & 0.345 & 56.4 \\
+newstest2012.cs-en & archive & 6 & 18.20 & 78.4 & 11.9 & 9.7 & 0.294 & 0.206 & 0.333 & 54.6 \\
+newstest2012.de-en & archive & 15 & 19.25 & 81.0 & 9.6 & 9.4 & 0.288 & 0.205 & -0.019 & 56.8 \\
+newstest2012.en-de & archive & 17 & 14.84 & 80.9 & 8.1 & 11.0 & 0.290 & 0.199 & 0.173 & 56.5 \\
+newstest2012.en-es & archive & 13 & 25.86 & 87.2 & 5.6 & 7.2 & 0.404 & 0.294 & 0.227 & 60.7 \\
+newstest2013.cs-en & archive & 12 & 21.47 & 84.0 & 9.3 & 6.6 & 0.241 & 0.174 & 0.485 & 61.6 \\
+newstest2013.de-en & archive & 23 & 21.63 & 83.2 & 9.7 & 7.1 & 0.284 & 0.203 & -0.071 & 59.1 \\
+newstest2013.en-de & archive & 21 & 17.49 & 83.1 & 7.9 & 9.0 & 0.207 & 0.146 & 0.171 & 57.9 \\
+newstest2013.en-es & archive & 18 & 24.75 & 87.8 & 5.4 & 6.7 & 0.311 & 0.229 & 0.242 & 59.0 \\
+newstest2013.en-ru & archive & 18 & 16.91 & 84.7 & 8.2 & 7.1 & 0.171 & 0.122 & 0.393 & 60.6 \\
+newstest2013.ru-en & archive & 23 & 20.07 & 84.7 & 8.1 & 7.2 & 0.240 & 0.173 & -0.115 & 57.2 \\
+newstest2014.cs-en & archive & 5 & 25.12 & 84.3 & 9.8 & 5.9 & 0.329 & 0.238 & 0.800 & 59.4 \\
+newstest2014.de-en & archive & 13 & 23.58 & 85.0 & 8.8 & 6.2 & 0.314 & 0.228 & -0.077 & 59.8 \\
+newstest2014.en-de & archive & 17 & 17.90 & 87.0 & 5.8 & 7.2 & 0.311 & 0.224 & 0.162 & 61.1 \\
+newstest2014.en-ru & archive & 9 & 24.00 & 90.4 & 4.6 & 5.0 & 0.316 & 0.231 & 0.222 & 61.2 \\
+newstest2014.ru-en & archive & 13 & 24.85 & 87.8 & 6.5 & 5.6 & 0.215 & 0.155 & -0.205 & 58.1 \\
+newstest2015.cs-en & archive & 7 & 20.81 & 79.3 & 12.9 & 7.8 & 0.284 & 0.200 & 0.048 & 62.4 \\
+newstest2015.de-en & archive & 13 & 22.86 & 84.0 & 9.3 & 6.7 & 0.233 & 0.167 & 0.103 & 58.4 \\
+newstest2015.en-de & archive & 16 & 18.81 & 85.0 & 6.5 & 8.5 & 0.218 & 0.156 & -0.117 & 58.1 \\
+newstest2015.en-ru & archive & 8 & 21.64 & 88.6 & 5.7 & 5.7 & 0.237 & 0.171 & 0.357 & 60.3 \\
+newstest2015.ru-en & archive & 12 & 24.21 & 85.2 & 9.0 & 5.9 & 0.224 & 0.162 & -0.091 & 59.5 \\
+newstest2016.cs-en & archive & 12 & 24.20 & 82.5 & 11.5 & 6.1 & 0.300 & 0.218 & 0.303 & 59.9 \\
+newstest2016.de-en & archive & 10 & 30.62 & 86.2 & 8.5 & 5.3 & 0.369 & 0.271 & -0.244 & 61.2 \\
+newstest2016.en-de & archive & 15 & 27.66 & 86.5 & 6.3 & 7.3 & 0.328 & 0.237 & -0.067 & 58.7 \\
+newstest2016.en-ru & archive & 12 & 21.04 & 87.7 & 6.2 & 6.1 & 0.278 & 0.199 & 0.151 & 62.5 \\
+newstest2016.ru-en & archive & 10 & 23.48 & 85.4 & 8.1 & 6.5 & 0.294 & 0.213 & -0.244 & 59.3 \\
+newstest2017.cs-en & archive & 4 & 24.48 & 82.4 & 11.8 & 5.7 & 0.353 & 0.255 & 0.667 & 59.5 \\
+newstest2017.de-en & archive & 11 & 27.32 & 85.8 & 9.1 & 5.1 & 0.267 & 0.194 & 0.455 & 62.9 \\
+newstest2017.en-de & archive & 16 & 21.69 & 86.0 & 6.3 & 7.7 & 0.207 & 0.147 & 0.109 & 56.9 \\
+newstest2017.en-ru & archive & 9 & 23.45 & 87.4 & 6.7 & 5.8 & 0.226 & 0.165 & 0.389 & 63.6 \\
+newstest2017.en-zh & archive & 11 & 26.87 & 82.2 & 11.7 & 6.2 & 0.415 & 0.301 & 0.455 & 64.1 \\
+newstest2017.ru-en & archive & 9 & 28.64 & 86.4 & 8.4 & 5.2 & 0.265 & 0.195 & 0.056 & 60.8 \\
+newstest2017.zh-en & archive & 16 & 20.64 & 75.2 & 17.1 & 7.7 & 0.358 & 0.255 & 0.350 & 61.3 \\
+newstest2018.cs-en & archive & 5 & 26.98 & 83.8 & 10.0 & 6.2 & 0.420 & 0.307 & 0.800 & 65.2 \\
+newstest2018.de-en & archive & 16 & 37.19 & 87.8 & 7.5 & 4.7 & 0.387 & 0.288 & 0.783 & 73.4 \\
+newstest2018.en-de & archive & 15 & 37.72 & 91.6 & 3.5 & 5.0 & 0.338 & 0.252 & 0.638 & 68.3 \\
+newstest2018.en-ru & archive & 9 & 23.86 & 90.0 & 5.1 & 4.9 & 0.187 & 0.136 & 0.444 & 62.0 \\
+newstest2018.en-zh & archive & 13 & 32.72 & 88.4 & 6.5 & 5.1 & 0.258 & 0.188 & 0.487 & 66.1 \\
+newstest2018.ru-en & archive & 6 & 26.58 & 88.4 & 6.6 & 5.1 & 0.190 & 0.138 & 0.200 & 60.3 \\
+newstest2018.zh-en & archive & 11 & 21.77 & 83.0 & 10.0 & 7.0 & 0.307 & 0.216 & 0.636 & 62.7 \\
+newstest2019.de-en & archive & 16 & 35.02 & 88.3 & 7.2 & 4.5 & 0.206 & 0.154 & 0.717 & 63.5 \\
+newstest2019.en-de & archive & 22 & 35.65 & 90.7 & 4.1 & 5.2 & 0.282 & 0.209 & 0.628 & 68.8 \\
+newstest2019.en-ru & archive & 12 & 25.93 & 88.8 & 5.3 & 5.9 & 0.262 & 0.189 & 0.727 & 61.3 \\
+newstest2019.en-zh & archive & 12 & 31.71 & 85.6 & 9.0 & 5.4 & 0.253 & 0.185 & 0.424 & 62.1 \\
+newstest2019.ru-en & archive & 14 & 33.23 & 88.8 & 7.0 & 4.2 & 0.270 & 0.201 & 0.824 & 65.5 \\
+newstest2019.zh-en & archive & 14 & 29.77 & 83.9 & 10.1 & 6.0 & 0.419 & 0.300 & 0.670 & 72.5 \\
+wmt20.en-de & mqm & 9 & 32.75 & 93.8 & 1.9 & 4.2 & 0.294 & 0.215 & 0.500 & 62.9 \\
+wmt20.zh-en & mqm & 9 & 32.33 & 89.8 & 5.5 & 4.7 & 0.357 & 0.265 & 0.278 & 63.6 \\
+ted.en-de & mqm & 8 & 29.58 & 88.9 & 3.9 & 7.1 & 0.300 & 0.221 & 0.357 & 67.8 \\
+wmt21.en-de & mqm & 11 & 28.30 & 92.5 & 2.7 & 4.8 & 0.200 & 0.148 & 0.345 & 63.3 \\
+ted.zh-en & mqm & 9 & 26.90 & 85.7 & 8.0 & 6.4 & 0.332 & 0.248 & 0.111 & 64.3 \\
+wmt21.zh-en & mqm & 9 & 30.95 & 90.7 & 4.9 & 4.4 & 0.270 & 0.199 & 0.389 & 57.0 \\
+wmt22.en-de & mqm & 12 & 32.86 & 91.9 & 3.5 & 4.5 & 0.185 & 0.139 & 0.515 & 62.4 \\
+wmt22.en-ru & mqm & 13 & 29.65 & 89.0 & 5.8 & 5.2 & 0.285 & 0.209 & 0.477 & 68.3 \\
+wmt22.en-zh & mqm & 12 & 55.63 & 93.5 & 3.3 & 3.2 & 0.341 & 0.267 & 0.515 & 67.9 \\
+wmt22.zh-en & mqm & 12 & 27.41 & 85.5 & 7.3 & 7.1 & 0.321 & 0.236 & 0.364 & 65.8 \\
+wmt23.en-de & mqm & 11 & 37.13 & 91.4 & 3.5 & 5.1 & 0.278 & 0.208 & 0.455 & 73.4 \\
+wmt23.he-en & mqm & 11 & 46.20 & 88.8 & 7.3 & 3.9 & 0.453 & 0.345 & 0.782 & 77.9 \\
+wmt23.zh-en & mqm & 14 & 21.34 & 79.5 & 11.3 & 9.3 & 0.340 & 0.252 & 0.758 & 68.3 \\
+wmt24.en-de & mqm & 18 & 27.70 & 86.4 & 4.9 & 8.7 & 0.348 & 0.255 & 0.386 & 67.4 \\
+wmt24.en-es & mqm & 14 & 40.20 & 91.9 & 2.9 & 5.2 & 0.243 & 0.179 & 0.472 & 69.1 \\
+wmt24.ja-zh & mqm & 14 & 28.14 & 81.3 & 9.9 & 8.8 & 0.566 & 0.416 & 0.714 & 71.0 \\
+\bottomrule
+\end{tabular}
+\caption{Agreement between BLEU-4 and the QA content metric across WMT 2011--2024. No human judgements are used: all statistics are between the two metrics, computed on identical instances from a shared question bank. $\tau_{\mathrm{sys}}$ is over per-system means and is small-$n$. Pair.\% is per-segment pairwise ranking agreement with ties excluded. The \emph{archive} era covers all submitted systems; the \emph{mqm} era only the MQM-rated subset. QA outcomes are question-micro-averaged and sum to 100: \emph{Pres.} = fact preserved, \emph{Abs.} = the LLM answered `not stated' (content dropped), \emph{Wrong} = a different content option (content changed).}
+\label{tab:metric_agreement_history}
+\end{table*}

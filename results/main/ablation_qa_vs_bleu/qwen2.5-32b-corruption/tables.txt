@@ -1,0 +1,239 @@
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: gfslt_vlp
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+floor (input-destroyed / mismatched passage): QA=7.0709%  BLEU=1.1085
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  640   22.20   60.4  100.0  100.0   100.0   100.0   0.00    0.00
+  gaussian_noise            640    0.40    5.0    1.8    8.3    -3.4    -3.9   1.04    1.03
+  temporal_shuffle_frames   640    4.06   14.7   18.3   24.3    14.0    14.3   0.86    0.86
+  mask_hands                640   17.76   51.0   80.0   84.5    79.0    82.4   0.18    0.21
+  mask_face                 640   13.64   41.2   61.4   68.2    59.4    64.0   0.36    0.41
+  mask_face_hands           640    7.11   25.5   32.0   42.3    28.5    34.6   0.65    0.71
+  mask_hands_bbox           640   16.58   46.5   74.7   76.9    73.4    73.9   0.26    0.27
+  mask_face_bbox            640   12.22   37.8   55.0   62.5    52.7    57.5   0.42    0.47
+  mask_face_hands_bbox      640    5.06   21.1   22.8   34.9    18.7    26.3   0.74    0.81
+--------------------------------------------------------------------------------------------------------
+  mean retention over 8 distortions: QA 50.2%  vs  BLEU 43.2%
+  mean content-grounding G_qa over 8 distortions: 0.56  (0 = model ignores the signal for content, 1 = fully relies on it)
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (gfslt_vlp). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates. Floor QA=7.0709\%, BLEU=1.1085.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 640 & 22.20 & 60.4 & 100.0 & 100.0 & 0.00 & 0.00 \\
+gaussian noise & 640 & 0.40 & 5.0 & -3.4 & -3.9 & 1.04 & 1.03 \\
+temporal shuffle frames & 640 & 4.06 & 14.7 & 14.0 & 14.3 & 0.86 & 0.86 \\
+mask hands & 640 & 17.76 & 51.0 & 79.0 & 82.4 & 0.18 & 0.21 \\
+mask face & 640 & 13.64 & 41.2 & 59.4 & 64.0 & 0.36 & 0.41 \\
+mask face hands & 640 & 7.11 & 25.5 & 28.5 & 34.6 & 0.65 & 0.71 \\
+mask hands bbox & 640 & 16.58 & 46.5 & 73.4 & 73.9 & 0.26 & 0.27 \\
+mask face bbox & 640 & 12.22 & 37.8 & 52.7 & 57.5 & 0.42 & 0.47 \\
+mask face hands bbox & 640 & 5.06 & 21.1 & 18.7 & 26.3 & 0.74 & 0.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: c2rl
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+floor (input-destroyed / mismatched passage): QA=6.6993%  BLEU=1.3329
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  640   21.19   57.9  100.0  100.0   100.0   100.0   0.00    0.00
+  gaussian_noise            640    0.38    4.7    1.8    8.1    -4.8    -3.9   1.04    1.05
+  temporal_shuffle_frames   640    4.28   15.8   20.2   27.3    14.8    17.8   0.82    0.85
+  mask_hands                640   16.18   46.1   76.3   79.5    74.8    76.9   0.23    0.25
+  mask_face                 640   14.27   42.6   67.3   73.5    65.2    70.0   0.30    0.35
+  mask_face_hands           640    7.66   23.1   36.1   39.9    31.9    32.0   0.68    0.68
+  mask_hands_bbox           640   14.04   40.2   66.2   69.5    64.0    65.5   0.34    0.36
+  mask_face_bbox            640   12.52   38.4   59.1   66.3    56.3    61.9   0.38    0.44
+  mask_face_hands_bbox      640    6.11   17.4   28.8   30.1    24.0    20.9   0.79    0.76
+--------------------------------------------------------------------------------------------------------
+  mean retention over 8 distortions: QA 49.3%  vs  BLEU 44.5%
+  mean content-grounding G_qa over 8 distortions: 0.57  (0 = model ignores the signal for content, 1 = fully relies on it)
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (c2rl). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates. Floor QA=6.6993\%, BLEU=1.3329.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 640 & 21.19 & 57.9 & 100.0 & 100.0 & 0.00 & 0.00 \\
+gaussian noise & 640 & 0.38 & 4.7 & -4.8 & -3.9 & 1.04 & 1.05 \\
+temporal shuffle frames & 640 & 4.28 & 15.8 & 14.8 & 17.8 & 0.82 & 0.85 \\
+mask hands & 640 & 16.18 & 46.1 & 74.8 & 76.9 & 0.23 & 0.25 \\
+mask face & 640 & 14.27 & 42.6 & 65.2 & 70.0 & 0.30 & 0.35 \\
+mask face hands & 640 & 7.66 & 23.1 & 31.9 & 32.0 & 0.68 & 0.68 \\
+mask hands bbox & 640 & 14.04 & 40.2 & 64.0 & 65.5 & 0.34 & 0.36 \\
+mask face bbox & 640 & 12.52 & 38.4 & 56.3 & 61.9 & 0.38 & 0.44 \\
+mask face hands bbox & 640 & 6.11 & 17.4 & 24.0 & 20.9 & 0.79 & 0.76 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: signcl
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+floor (input-destroyed / mismatched passage): QA=6.4112%  BLEU=1.0418
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  640   22.72   60.1  100.0  100.0   100.0   100.0   0.00    0.00
+  gaussian_noise            640    0.70    8.8    3.1   14.7    -1.6     4.5   0.95    1.02
+  temporal_shuffle_frames   640    6.38   19.8   28.1   32.9    24.6    24.9   0.75    0.75
+  mask_hands                640   18.79   50.5   82.7   83.9    81.8    82.0   0.18    0.18
+  mask_face                 640   14.42   40.6   63.5   67.6    61.7    63.7   0.36    0.38
+  mask_face_hands           640    7.99   23.4   35.2   38.8    32.0    31.5   0.69    0.68
+  mask_hands_bbox           640   17.47   46.7   76.9   77.6    75.8    74.9   0.25    0.24
+  mask_face_bbox            640   13.87   38.5   61.0   64.1    59.2    59.8   0.40    0.41
+  mask_face_hands_bbox      640    6.43   19.9   28.3   33.1    24.8    25.1   0.75    0.75
+--------------------------------------------------------------------------------------------------------
+  mean retention over 8 distortions: QA 51.6%  vs  BLEU 47.4%
+  mean content-grounding G_qa over 8 distortions: 0.54  (0 = model ignores the signal for content, 1 = fully relies on it)
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (signcl). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates. Floor QA=6.4112\%, BLEU=1.0418.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 640 & 22.72 & 60.1 & 100.0 & 100.0 & 0.00 & 0.00 \\
+gaussian noise & 640 & 0.70 & 8.8 & -1.6 & 4.5 & 0.95 & 1.02 \\
+temporal shuffle frames & 640 & 6.38 & 19.8 & 24.6 & 24.9 & 0.75 & 0.75 \\
+mask hands & 640 & 18.79 & 50.5 & 81.8 & 82.0 & 0.18 & 0.18 \\
+mask face & 640 & 14.42 & 40.6 & 61.7 & 63.7 & 0.36 & 0.38 \\
+mask face hands & 640 & 7.99 & 23.4 & 32.0 & 31.5 & 0.69 & 0.68 \\
+mask hands bbox & 640 & 17.47 & 46.7 & 75.8 & 74.9 & 0.25 & 0.24 \\
+mask face bbox & 640 & 13.87 & 38.5 & 59.2 & 59.8 & 0.40 & 0.41 \\
+mask face hands bbox & 640 & 6.43 & 19.9 & 24.8 & 25.1 & 0.75 & 0.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: cico
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+floor (input-destroyed / mismatched passage): QA=6.1222%  BLEU=1.0363
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  640   23.64   61.5  100.0  100.0   100.0   100.0   0.00    0.00
+  gaussian_noise            640    0.31    7.3    1.3   11.8    -3.2     2.1   0.98    1.03
+  temporal_shuffle_frames   640    4.75   19.5   20.1   31.7    16.4    24.1   0.76    0.84
+  mask_hands                640   19.02   51.9   80.5   84.4    79.6    82.6   0.17    0.20
+  mask_face                 640   13.94   40.7   59.0   66.2    57.1    62.5   0.38    0.43
+  mask_face_hands           640    5.78   23.6   24.5   38.3    21.0    31.5   0.69    0.79
+  mask_hands_bbox           640   17.71   49.1   74.9   79.8    73.8    77.5   0.23    0.26
+  mask_face_bbox            640   12.86   37.8   54.4   61.5    52.3    57.2   0.43    0.48
+  mask_face_hands_bbox      640    4.23   16.0   17.9   26.0    14.1    17.8   0.82    0.86
+--------------------------------------------------------------------------------------------------------
+  mean retention over 8 distortions: QA 50.0%  vs  BLEU 41.6%
+  mean content-grounding G_qa over 8 distortions: 0.56  (0 = model ignores the signal for content, 1 = fully relies on it)
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (cico). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates. Floor QA=6.1222\%, BLEU=1.0363.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 640 & 23.64 & 61.5 & 100.0 & 100.0 & 0.00 & 0.00 \\
+gaussian noise & 640 & 0.31 & 7.3 & -3.2 & 2.1 & 0.98 & 1.03 \\
+temporal shuffle frames & 640 & 4.75 & 19.5 & 16.4 & 24.1 & 0.76 & 0.84 \\
+mask hands & 640 & 19.02 & 51.9 & 79.6 & 82.6 & 0.17 & 0.20 \\
+mask face & 640 & 13.94 & 40.7 & 57.1 & 62.5 & 0.38 & 0.43 \\
+mask face hands & 640 & 5.78 & 23.6 & 21.0 & 31.5 & 0.69 & 0.79 \\
+mask hands bbox & 640 & 17.71 & 49.1 & 73.8 & 77.5 & 0.23 & 0.26 \\
+mask face bbox & 640 & 12.86 & 37.8 & 52.3 & 57.2 & 0.43 & 0.48 \\
+mask face hands bbox & 640 & 4.23 & 16.0 & 14.1 & 17.8 & 0.82 & 0.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: fla_llm
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+floor (input-destroyed / mismatched passage): QA=6.5949%  BLEU=1.5397
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  640   21.09   58.6  100.0  100.0   100.0   100.0   0.00    0.00
+  gaussian_noise            640    1.72    5.7    8.2    9.8     0.9    -1.7   1.02    0.99
+  temporal_shuffle_frames   640    6.88   16.6   32.6   28.3    27.3    19.2   0.81    0.73
+  mask_hands                640   15.95   44.7   75.6   76.2    73.7    73.2   0.27    0.26
+  mask_face                 640   13.93   42.8   66.1   73.0    63.4    69.6   0.30    0.37
+  mask_face_hands           640    7.82   21.6   37.1   36.8    32.1    28.8   0.71    0.68
+  mask_hands_bbox           640   14.21   41.3   67.4   70.5    64.8    66.8   0.33    0.35
+  mask_face_bbox            640   12.72   40.9   60.3   69.7    57.2    65.9   0.34    0.43
+  mask_face_hands_bbox      640    6.42   18.2   30.5   31.1    25.0    22.3   0.78    0.75
+--------------------------------------------------------------------------------------------------------
+  mean retention over 8 distortions: QA 49.4%  vs  BLEU 47.2%
+  mean content-grounding G_qa over 8 distortions: 0.57  (0 = model ignores the signal for content, 1 = fully relies on it)
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (fla_llm). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates. Floor QA=6.5949\%, BLEU=1.5397.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 640 & 21.09 & 58.6 & 100.0 & 100.0 & 0.00 & 0.00 \\
+gaussian noise & 640 & 1.72 & 5.7 & 0.9 & -1.7 & 1.02 & 0.99 \\
+temporal shuffle frames & 640 & 6.88 & 16.6 & 27.3 & 19.2 & 0.81 & 0.73 \\
+mask hands & 640 & 15.95 & 44.7 & 73.7 & 73.2 & 0.27 & 0.26 \\
+mask face & 640 & 13.93 & 42.8 & 63.4 & 69.6 & 0.30 & 0.37 \\
+mask face hands & 640 & 7.82 & 21.6 & 32.1 & 28.8 & 0.71 & 0.68 \\
+mask hands bbox & 640 & 14.21 & 41.3 & 64.8 & 66.8 & 0.33 & 0.35 \\
+mask face bbox & 640 & 12.72 & 40.9 & 57.2 & 65.9 & 0.34 & 0.43 \\
+mask face hands bbox & 640 & 6.42 & 18.2 & 25.0 & 22.3 & 0.78 & 0.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: singlestream
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+floor (input-destroyed / mismatched passage): QA=6.4581%  BLEU=0.972
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  640   22.84   68.2  100.0  100.0   100.0   100.0   0.00    0.00
+  temporal_shuffle_frames   640    1.47   13.8    6.4   20.2     2.3    11.9   0.88    0.98
+  mask_hands                640   12.83   46.7   56.2   68.5    54.2    65.2   0.35    0.46
+  mask_face                 640   12.14   44.9   53.2   65.9    51.1    62.4   0.38    0.49
+  mask_face_hands           640    2.00   13.4    8.8   19.7     4.7    11.3   0.89    0.95
+  mask_hands_bbox           640   11.55   43.4   50.6   63.7    48.4    59.9   0.40    0.52
+  mask_face_bbox            640   11.33   42.1   49.6   61.8    47.4    57.8   0.42    0.53
+  mask_face_hands_bbox      640    2.17   11.1    9.5   16.3     5.5     7.5   0.93    0.94
+  gaussian_noise            640    0.92    5.7    4.0    8.3    -0.2    -1.3   1.01    1.00
+--------------------------------------------------------------------------------------------------------
+  mean retention over 8 distortions: QA 40.6%  vs  BLEU 29.8%
+  mean content-grounding G_qa over 8 distortions: 0.66  (0 = model ignores the signal for content, 1 = fully relies on it)
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (singlestream). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates. Floor QA=6.4581\%, BLEU=0.972.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 640 & 22.84 & 68.2 & 100.0 & 100.0 & 0.00 & 0.00 \\
+temporal shuffle frames & 640 & 1.47 & 13.8 & 2.3 & 11.9 & 0.88 & 0.98 \\
+mask hands & 640 & 12.83 & 46.7 & 54.2 & 65.2 & 0.35 & 0.46 \\
+mask face & 640 & 12.14 & 44.9 & 51.1 & 62.4 & 0.38 & 0.49 \\
+mask face hands & 640 & 2.00 & 13.4 & 4.7 & 11.3 & 0.89 & 0.95 \\
+mask hands bbox & 640 & 11.55 & 43.4 & 48.4 & 59.9 & 0.40 & 0.52 \\
+mask face bbox & 640 & 11.33 & 42.1 & 47.4 & 57.8 & 0.42 & 0.53 \\
+mask face hands bbox & 640 & 2.17 & 11.1 & 5.5 & 7.5 & 0.93 & 0.94 \\
+gaussian noise & 640 & 0.92 & 5.7 & -0.2 & -1.3 & 1.01 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
