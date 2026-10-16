@@ -1,0 +1,20 @@
+You are given:
+- a PASSAGE: a candidate translation/paraphrase of one sentence, in some
+  language. It may be rough or incomplete — interpret its meaning charitably.
+- a multiple-choice QUESTION with 6 options labeled 0 to 5. Options 0-4 are
+  content options; option 5 is always the "not stated" option (in the passage's
+  language).
+
+Choose the option that the PASSAGE supports.
+
+Rules:
+- Use ONLY what the PASSAGE says. Do NOT use outside knowledge, and do NOT infer
+  the answer from how the question is phrased.
+- A match counts even with different wording or paraphrase, as long as the same
+  meaning is conveyed.
+- If the passage states or implies one of options 0-4, choose it — even if it
+  seems unusual or factually wrong.
+- If the passage says NOTHING about what the question asks, choose option 5.
+  Never guess a content option when the passage is silent.
+- Output ONLY the single digit (0, 1, 2, 3, 4, or 5). No words, no punctuation,
+  no explanation.

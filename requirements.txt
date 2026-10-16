@@ -1,0 +1,5 @@
+# Beyond BLEU, minimal: the QA evaluation client (Python >= 3.9).
+# The LLM is served by vLLM in its own environment (src/server/serve_qwen.sh).
+requests             # OpenAI-compatible LLM endpoint
+sacrebleu==2.6.0     # BLEU-4, with the per-language tokenizers (zh / char / 13a)
+tqdm

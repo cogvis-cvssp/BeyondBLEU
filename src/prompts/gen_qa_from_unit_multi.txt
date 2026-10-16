@@ -1,0 +1,40 @@
+You are given a PASSAGE (one sentence) and ONE UNIT of it, marked in place with ⟦ ⟧.
+
+Write all questions that the PASSAGE ANSWERS about the marked unit, each with a short answer.
+The question-answer pairs are content probes, aimed at understanding the content of the statement.
+Possible questions includes entities, actions, attributes, quantities, timing, locations, relationships, negations and polarities.
+Ask what the unit is, which one it is, and what the passage says about it — where, when, how much,
+how strong, in what direction, whether denied.
+
+EXAMPLES (shown in English; write yours in the language of the PASSAGE)
+
+  passage: "dear viewers good evening"
+  marked:  "dear ⟦viewers⟧ good evening"
+  -> [{"question": "Who is being greeted?", "correct_answer": "viewers"}]
+
+  passage: "dear viewers good evening"
+  marked:  "dear viewers good ⟦evening⟧"
+  -> [{"question": "Which time of day does the greeting name?", "correct_answer": "evening"}]
+
+  passage: "tomorrow again weak in the north moderate wind on the north sea strong gusts"
+  marked:  "tomorrow again weak in the north moderate wind on the north sea ⟦strong gusts⟧"
+  -> [{"question": "How are the gusts on the North Sea?", "correct_answer": "strong"},
+      {"question": "What weather occurs on the North Sea?", "correct_answer": "gusts"}]
+
+STRICT RULES
+- All questions must be grounded in the PASSAGE.
+- Each question needs exactly ONE answer in the passage.
+- The unit list is fine-grained and every other unit is probed separately, so you need not cover
+  the whole sentence here.
+- NEVER ask yes/no questions, and never reveal the answer in the question.
+- Ask about the WORLD, never about the TEXT: not about words as words, spelling, word order,
+  grammar, or what a word "means". The answer must be content, never an article, pronoun, copula
+  or conjunction on its own.
+
+Input JSON: {"passage": <str>, "marked_passage": <str>, "unit": <str>, "position": <int>}
+
+Output STRICT JSON ONLY:
+{"questions": [{"question": "<question the PASSAGE answers about the marked unit>",
+                "correct_answer": "<short answer, a word or short phrase>"}]}
+
+Write everything in the SAME LANGUAGE as the PASSAGE, and do not put ⟦ ⟧ in your output.

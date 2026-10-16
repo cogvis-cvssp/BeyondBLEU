@@ -1,0 +1,28 @@
+You are given a PASSAGE: a single sentence (a reference translation).
+
+Name every PARTICIPANT the passage refers to with a PRONOUN — who acts, and who is acted on.
+Nothing else: no verbs, no objects that are named with a noun, no places, no times.
+
+Output STRICT JSON ONLY, no prose:
+{"units": ["<pronoun>", "<pronoun>", ...]}
+
+Rules:
+- COPY EACH PRONOUN EXACTLY as it appears in the PASSAGE — same case, same inflection, same
+  capitalisation, same script. Never give the dictionary form: "me", not "I", where the passage
+  says "me".
+- ONE WORD each, never the phrase around it: from "wait for you" return "you", never "for you"
+  and never "wait for you". The phrase is another pass's job; you return only the pronoun.
+- A POSSESSIVE counts when it fixes whose thing something is: from "his move" return "his".
+- Return a pronoun ONLY when it POINTS AT SOMEONE. Ask "who?" of it. If there is someone it could
+  name — the speaker, the person addressed, someone spoken about — it is a participant. If there
+  is no one, it is grammatical filler and you must leave it out. Filler includes the "it" of
+  "it is raining" / "it is late" / "it looks like", and the "there" of "there is" / "there are".
+- Where the passage ALSO names that participant with a noun, return only the pronoun that is not
+  the noun: from "Barry, you should run" return "you"; do not invent a pronoun for "Barry".
+- Every pronoun in reading order, each listed ONCE. A pronoun repeated in the same sentence is
+  returned once.
+- Return ONLY words that literally occur in the passage. Never supply a participant the passage
+  implies but does not say — a subject dropped by the language is not returned.
+- Many passages have NO pronoun at all — "tomorrow temperatures of eighteen degrees on the coast"
+  refers to no one. For those, return {"units": []}. An empty list is a correct answer, and is far
+  better than inventing a participant.
