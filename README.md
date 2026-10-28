@@ -88,7 +88,9 @@ shared/mBart_zh/
 ```
 
 Rename the downloaded files to this layout. The model code needed for inference is
-included under [src/models/slt/vendor/](src/models/slt/vendor/).
+included under [src/models/slt/vendor/](src/models/slt/vendor/). It runs in its own
+environment, pinned in [requirements-slt.txt](requirements-slt.txt) (Python 3.11, the
+versions the paper's predictions were decoded with); point `PY_SLT` in `site.env` at it.
 
 ## Serving the LLM
 

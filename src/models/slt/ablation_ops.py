@@ -27,8 +27,17 @@ from tqdm import tqdm
 
 # ── Embed transforms (post-encoder) ───────────────────────────────────────────
 
-EMBED_FNS: Dict[str, Callable[[torch.Tensor], torch.Tensor]] = {
-    "gaussian_noise":   lambda e: torch.randn_like(e) * e.std() + e.mean(),
+def gaussian_noise_embeds(e: torch.Tensor, key: str = "", seed_salt: int = 0) -> torch.Tensor:
+    """Replace inputs_embeds with Gaussian noise matched to its own mean/std, drawn from
+    a generator seeded on the batch's sample names, so a rerun redraws the same noise."""
+    g = torch.Generator().manual_seed(_seed_for(key, seed_salt))
+    noise = torch.randn(e.shape, generator=g).to(e.device, e.dtype)
+    return noise * e.std() + e.mean()
+
+
+# Each takes (inputs_embeds, key), key identifying the batch's samples.
+EMBED_FNS: Dict[str, Callable[[torch.Tensor, str], torch.Tensor]] = {
+    "gaussian_noise":   gaussian_noise_embeds,
 }
 
 
@@ -131,7 +140,8 @@ def run_embed_ablation(model_wrapper, dataloader, embed_fn: Callable, desc: str 
 
     def hooked(src_input):
         inputs_embeds, attention_mask, mid = orig(src_input)
-        inputs_embeds = embed_fn(inputs_embeds)
+        key = "|".join(map(str, src_input.get("name_batch") or []))
+        inputs_embeds = embed_fn(inputs_embeds, key)
         attention_mask = attention_mask[:, : inputs_embeds.shape[1]]
         return inputs_embeds, attention_mask, mid
 

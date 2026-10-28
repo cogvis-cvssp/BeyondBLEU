@@ -28,6 +28,10 @@ if need gpu; then
   $PY_SLT src/experiments/slt/ablation_predictions.py --skip-existing
 else skip "predictions are not released; the results that score them are tracked"; fi
 
+step "BLEU-1, BLEU-4 and BLEU-4 CI of the baselines (Tab. combined_results)  [cheap, needs predictions]"
+if need gpu; then $PY src/experiments/slt/score_predictions.py
+else skip "tracked: $R/ablation_bleu_scores/"; fi
+
 step "QA-score the decoded predictions  [LLM]"
 if need llm; then
   $PY src/experiments/slt/ablation_qa_vs_bleu.py --dataset phoenix
@@ -49,6 +53,14 @@ if need spacy; then
   $PY src/experiments/slt/ablation_loss_vs_reshuffle.py
   $PY src/experiments/slt/ablation_loss_vs_reshuffle.py --dataset csl
 else skip "needs the spaCy transformer pipelines"; fi
+
+step "POS distributions + BLEU-4 attribution (Fig. bleuretention inputs)  [spaCy, needs predictions]"
+# Regenerates results/main/pos_bleu_attribution/. The Phoenix gloss row is reproduced
+# approximately (see the script header); every other value as in the paper.
+if need spacy; then
+  $PY src/experiments/slt/build_pos_bleu_attribution.py --dataset phoenix
+  $PY src/experiments/slt/build_pos_bleu_attribution.py --dataset csl
+else skip "tracked: $R/pos_bleu_attribution/"; fi
 
 step "QA content/function attribution (bars under Figs. qaretheat, maskvariantsretentions)  [spaCy]"
 if need spacy; then
@@ -73,9 +85,8 @@ BANK_CSL=$R/ablation_qa_vs_bleu_csl/qwen2.5-32b/questions.jsonl
 if need spacy && [ -f "$BANK" ] && [ -f "$BANK_CSL" ]; then
   $PY src/experiments/qa/qa_content_coverage.py \
       --bank "PHOENIX14T:de:$BANK" --bank "CSL-Daily:zh:$BANK_CSL"
-  # Signed rows: mean and SD over the ten stability banks (written by the stability
-  # repeats below, so this needs a previous --rerun of those).
-  $PY src/experiments/qa/qa_coverage_stability.py
+  # The signed rows (mean and SD over the ten stability banks) are computed in Sec. 6,
+  # after the stability repeats that write those banks.
 elif need spacy; then skip "needs $BANK and $BANK_CSL, written by the QA scoring step"
 else skip "needs the spaCy transformer pipelines; tracked: $R/qa_content_coverage/, results/appendix/qa_content_coverage_stability/"; fi
 
@@ -118,6 +129,12 @@ step "Tab. cost + Tab. stability  [cheap]"
 if [ -d "$R/qa_stability/logs" ]; then $PY src/experiments/slt/qa_cost_report.py --root $R/qa_stability
 else printf '    tracked: %s\n' "$R/qa_stability/cost_table.txt"; fi
 $PY src/experiments/slt/qa_stability_report.py --root $R/qa_stability
+
+step "Tab. questiongeneration, signed rows: coverage over the ten stability banks  [spaCy]"
+# Reads the repeats' questions.jsonl (reference text included), which only a --rerun of
+# the stability repeats above writes; the tracked copies carry only ref_sha256.
+if need spacy; then $PY src/experiments/qa/qa_coverage_stability.py
+else skip "needs the stability repeats' banks; tracked: results/appendix/qa_content_coverage_stability/"; fi
 
 step "Training-likeness: per-reference likeness, binned and windowed metric trends  [minutes]"
 if need llm; then

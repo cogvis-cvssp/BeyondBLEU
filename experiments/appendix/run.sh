@@ -31,6 +31,13 @@ if need gpu; then $PY_SLT src/experiments/slt/mask_variant_figure.py
 else skip "needs one decoded frame from the SLT env (PY_SLT)"; fi
 
 step "Fig. qaretheat  [cheap]"
+# The paper's QA retentions come from the tracked corruption sweep (qwen2.5-32b-corruption,
+# bank released beside it), generated and answered by an earlier version of the QA
+# pipeline (n_questions=10, gen_mode "extract" in its results.json meta) that no longer
+# ships, so re-answering that bank with the current code does not reproduce it exactly.
+# Both modes plot that sweep. The main driver's --rerun scores every condition on a
+# fresh bank under qwen2.5-32b/; plot that with --teacher qwen2.5-32b.
+[ "$MODE" = rerun ] && printf '    note: plotting the tracked corruption sweep; --teacher qwen2.5-32b plots the fresh rerun\n'
 $PY src/experiments/slt/ablation_qa_retention_heatmap.py --teacher qwen2.5-32b-corruption --columns $COLS_SEG
 cp "$R/ablation_qa_retention_heatmap/ablation_heatmap_merged_qa_retention_main.png" \
    "$R/ablation_qa_retention_heatmap/qa_retention_main_SEGMENTATION.png"

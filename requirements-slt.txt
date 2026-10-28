@@ -1,0 +1,37 @@
+# beyondBLEU: SLT decoding environment (PY_SLT in site.env), Python 3.11.
+#
+# Used only by src/experiments/slt/ablation_predictions.py (decoding the six SLT
+# systems under the input corruptions) and src/experiments/slt/mask_variant_figure.py.
+# The paper's predictions were decoded with exactly these versions (recorded in the
+# decode's compute report: python 3.11, torch 2.11, transformers 5.7); with them a
+# rerun reproduces the stored predictions token for token. The vendored SLRT code
+# (SingleStream) needs transformers 5.x and fails to import under 4.x.
+#
+# Install torch for your CUDA version first (https://pytorch.org), then:
+#   pip install -r requirements-slt.txt
+
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.7.0
+tokenizers==0.22.2
+sentencepiece==0.2.1
+accelerate==1.13.0
+timm==1.0.26
+einops==0.8.2
+
+numpy==2.4.4
+scipy==1.17.1
+pandas==3.0.2
+pillow==12.2.0
+opencv-python==4.13.0.92
+pyyaml==6.0.3
+tqdm==4.67.3
+psutil==7.2.2
+requests==2.33.1
+matplotlib==3.10.9
+sacrebleu==2.6.0
+
+# imported at module level by the vendored sltbaselines / SLRT dataloaders
+lmdb==2.2.0
+vidaug==1.5
+wandb==0.26.1

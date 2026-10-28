@@ -2,8 +2,7 @@
 #
 # This covers everything except decoding the SLT models
 # (src/experiments/slt/ablation_predictions.py), which runs in a separate environment
-# (`PY_SLT` in site.env: torch, transformers, opencv and the vendored model code's
-# dependencies) on a GPU, and the vLLM server, which runs in its own environment
+# (`PY_SLT` in site.env, pinned in requirements-slt.txt) on a GPU, and the vLLM server, which runs in its own environment
 # (src/server/serve_qwen.sh). See the README, "Checkpoints" and "Serving the LLM".
 
 # --- core numerics / plotting ------------------------------------------------

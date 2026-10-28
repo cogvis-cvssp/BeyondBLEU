@@ -1,7 +1,10 @@
 {
   "phoenix": {
     "baseline": {
-      "bleu_4": 22.8494
+      "bleu_4": 22.8494,
+      "bleu_1": 46.5302,
+      "bleu_4_ci_low": 20.8441,
+      "bleu_4_ci_high": 24.7399
     },
     "gaussian_noise": {
       "bleu_4": 0.9176
@@ -30,7 +33,10 @@
   },
   "csl": {
     "baseline": {
-      "bleu_4": 28.189
+      "bleu_4": 28.189,
+      "bleu_1": 58.7764,
+      "bleu_4_ci_low": 26.7198,
+      "bleu_4_ci_high": 29.5614
     },
     "gaussian_noise": {
       "bleu_4": 0.1221

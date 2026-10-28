@@ -23,11 +23,10 @@
 #   {model, dataset, condition, checkpoint, n, bleu_4, predictions:[{sample_id,
 #    prediction, reference}]}
 #
-# REQUIREMENTS: the `beyondbleu` conda env (torch/transformers + sltbaselines
-# deps) and a free GPU. Run:
-#   conda activate beyondbleu
-#   python src/experiments/slt/ablation_predictions.py --skip-existing
-#   python src/experiments/slt/ablation_predictions.py --models c2rl --datasets phoenix
+# REQUIREMENTS: the SLT env pinned in requirements-slt.txt (PY_SLT; the vendored
+# code calls .cuda(), so a GPU is required). Run:
+#   $PY_SLT src/experiments/slt/ablation_predictions.py --skip-existing
+#   $PY_SLT src/experiments/slt/ablation_predictions.py --models c2rl --datasets phoenix
 # -----------------------------------------------------------------------------
 
 from __future__ import annotations
@@ -39,19 +38,6 @@ import re
 import sys
 import time
 from pathlib import Path
-
-# CSL-Daily scoring: space every CJK char so sacrebleu's 13a tokenizer treats each
-# as a token (matches the cached-score convention).
-_CJK_RE = re.compile(r"([一-鿿　-〿＀-￯])")
-_FW_TO_ASCII = str.maketrans({"？": "?", "，": ",", "！": "!", "：": ":", "；": ";",
-                              "（": "(", "）": ")", "、": ",", "　": " "})
-
-
-def _char_join_cjk(text: str) -> str:
-    if not text:
-        return text
-    return re.sub(r"\s+", " ", _CJK_RE.sub(r" \1 ", text.translate(_FW_TO_ASCII))).strip()
-
 
 # The trimmed mBART tokenizer keeps the target-language token (e.g. "de_DE", "zh_CN")
 # as a NON-special token, so skip_special_tokens does not remove it from the decoded
@@ -65,20 +51,13 @@ def _clean_pred(text: str) -> str:
 
 
 def _score_bleu(dataset: str, preds, refs):
-    """Corpus BLEU-4 using the ORIGINAL sltbaselines eval convention, so the numbers
-    reproduce the published baselines (e.g. gfslt Phoenix 22.2, not 21.1):
-      phoenix -> append ' .' to both hyp and ref (train_slt.py:782);
-      csl     -> CJK char-join both sides."""
-    from metrics import corpus_bleu  # noqa: E402  (src on path by call time)
+    """Corpus BLEU-1/BLEU-4 + BLEU-4 CI under the ORIGINAL sltbaselines eval
+    convention (metrics.slt_bleu_inputs), so the numbers reproduce the published
+    baselines (e.g. gfslt Phoenix 22.2, not 21.1). {} when there are no predictions."""
+    from metrics import corpus_bleu_with_ci, slt_bleu_inputs  # noqa: E402  (src on path by call time)
     if not preds:
-        return None
-    if dataset == "csl":
-        h = [_char_join_cjk(p) for p in preds]
-        r = [_char_join_cjk(x) for x in refs]
-    else:
-        h = [p + " ." for p in preds]
-        r = [x + " ." for x in refs]
-    return round(corpus_bleu(h, r), 4)
+        return {}
+    return {k: round(v, 4) for k, v in corpus_bleu_with_ci(*slt_bleu_inputs(dataset, preds, refs)).items()}
 
 sys.path.insert(0, str(next(p / "src" for p in Path(__file__).resolve().parents if (p / "src" / "bootstrap.py").exists())))  # locate src/ (robust to repo layout)
 import bootstrap  # noqa: E402  (paths first)
@@ -163,7 +142,8 @@ def _save(model_key, family, dataset, condition, ckpt, ids, preds, name_to_text)
             for sid, p, r in zip(ids, preds, refs)]
     # Predictions stored RAW/clean; bleu_4 uses the original sltbaselines eval
     # convention (phoenix ' .' append / csl char-join) to match published baselines.
-    bleu4 = _score_bleu(dataset, preds, refs)
+    scores = _score_bleu(dataset, preds, refs)
+    bleu4 = scores.get("bleu_4")
     out = _pred_path(model_key, dataset, condition)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
@@ -175,8 +155,7 @@ def _save(model_key, family, dataset, condition, ckpt, ids, preds, name_to_text)
     # AblationScoresLoader (data/dataloaders/ablation_scores.py) and so the retention
     # heatmap read. Without this, a regenerated prediction never reaches the figure.
     if bleu4 is not None and _CACHE_SCORES:
-        update_scores(bootstrap.ABLATION_SCORES_DIR, model_key, dataset,
-                      {condition: {"bleu_4": bleu4}})
+        update_scores(bootstrap.ABLATION_SCORES_DIR, model_key, dataset, {condition: scores})
     try:
         shown = out.relative_to(bootstrap.REPO)
     except ValueError:

@@ -130,9 +130,9 @@ def collect(dataset: str, pool_splits: Sequence[str], edges: Sequence[float],
     qa_all = AblationQAScoresLoader(bootstrap.REPO / "results" / "main").per_sample(
         dataset, condition="baseline", teacher=teacher)
 
+    # No reference or training text: the benchmarks' sentences are not redistributed.
     seg_rows = [{"dataset": dataset, "pool": "+".join(pool_splits), "sid": sid,
-                 "training_likeness": v["likeness"], "bin": bin_of(v["likeness"], edges),
-                 "reference": v["reference"], "nearest_train_text": v["nearest_text"]}
+                 "training_likeness": v["likeness"], "bin": bin_of(v["likeness"], edges)}
                 for sid, v in lk.items()]
     vals = np.array([r["training_likeness"] for r in seg_rows], dtype=float)
     print(f"    training-likeness: mean={vals.mean():.1f} median={np.median(vals):.1f} "

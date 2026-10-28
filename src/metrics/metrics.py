@@ -5,6 +5,7 @@ rank/linear correlations (Pearson / Spearman / Kendall tau-b) for human-alignmen
 
 from __future__ import annotations
 
+import re
 import statistics
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple
@@ -50,6 +51,45 @@ def corpus_bleu(hyps: List[str], refs: List[str]) -> float:
     if not hyps:
         return 0.0
     return _CORPUS_BLEU.corpus_score(hyps, [refs]).score
+
+
+# CSL-Daily scoring: space every CJK char so the 13a tokenizer treats each as a token,
+# and fold full-width punctuation to ASCII (Appendix "Reference preprocessing").
+_CJK_RE = re.compile(r"([一-鿿　-〿＀-￯])")
+_FW_TO_ASCII = str.maketrans({"？": "?", "，": ",", "！": "!", "：": ":", "；": ";",
+                              "（": "(", "）": ")", "、": ",", "　": " "})
+
+
+def char_join_cjk(text: str) -> str:
+    if not text:
+        return text
+    return re.sub(r"\s+", " ", _CJK_RE.sub(r" \1 ", text.translate(_FW_TO_ASCII))).strip()
+
+
+def slt_bleu_inputs(dataset: str, preds: List[str], refs: List[str]) -> Tuple[List[str], List[str]]:
+    """Hypotheses and references as the SLT tables score them, following the original
+    sltbaselines eval convention so the numbers reproduce the published baselines:
+      phoenix -> append ' .' to both sides (train_slt.py:782);
+      csl     -> CJK char-join both sides."""
+    if dataset == "csl":
+        return [char_join_cjk(p) for p in preds], [char_join_cjk(r) for r in refs]
+    return [p + " ." for p in preds], [r + " ." for r in refs]
+
+
+def corpus_bleu_with_ci(hyps: List[str], refs: List[str], n_bootstrap: int = 1000) -> Dict:
+    """Corpus BLEU-1 and BLEU-4 with sacrebleu's 95% bootstrap CI on BLEU-4.
+
+    The BLEU-1 and BLEU-4 CI columns of Tab. combined_results. Same scorer as
+    corpus_bleu (default '13a', no lowercasing; callers pre-process as for corpus_bleu).
+    The CI is sacrebleu's paired bootstrap (n_bootstrap resamples, its own fixed
+    seed): the mean of the resamples +/- the 95% half-width.
+    """
+    if not hyps:
+        return {}
+    b1 = BLEU(max_ngram_order=1).corpus_score(hyps, [refs]).score
+    s4 = BLEU().corpus_score(hyps, [refs], n_bootstrap=n_bootstrap)
+    return {"bleu_1": b1, "bleu_4": s4.score,
+            "bleu_4_ci_low": s4._mean - s4._ci, "bleu_4_ci_high": s4._mean + s4._ci}
 
 
 def corpus_bleu_for_lang(lang: str):

@@ -23,7 +23,8 @@ from src.data.registry import register_dataset
 # files are the benchmarks' annotations and come from BEYONDBLEU_SLT_LABELS.
 _SLTBASELINES_ROOT = Path(__file__).resolve().parents[3] / "vendor" / "sltbaselines"
 _SLT_LABELS = Path(os.environ.get("BEYONDBLEU_SLT_LABELS")
-                   or Path(__file__).resolve().parents[6] / "external" / "slt_labels")
+                   or Path(os.environ.get("BEYONDBLEU_EXTERNAL")
+                           or Path(__file__).resolve().parents[6] / "external") / "slt_labels")
 if str(_SLTBASELINES_ROOT) not in sys.path:
     sys.path.insert(0, str(_SLTBASELINES_ROOT))
 
