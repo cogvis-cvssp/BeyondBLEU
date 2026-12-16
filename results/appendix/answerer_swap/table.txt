@@ -1,0 +1,23 @@
+phoenix: QA % on the fixed qwen2.5-32b bank, by answerer
+  system           qwen2.5-32b   gpt-oss-20b   gemma-4-26b
+  C2RL                   52.63         47.24         47.89
+  CiCo                   56.20         51.23         51.16
+  FLA-LLM                54.94         50.57         51.18
+  GFSLT-VLP              53.47         48.70         49.95
+  SignCL                 53.81         49.55         50.10
+  SingleStream           65.54         60.77         60.40
+  Kendall tau             1.00          1.00          0.87
+  gloss-sup lead          9.34          9.54          9.22
+  gloss-free span          3.57          3.99          3.29
+
+csl: QA % on the fixed qwen2.5-32b bank, by answerer
+  system           qwen2.5-32b   gpt-oss-20b   gemma-4-26b
+  C2RL                   11.57         13.65         12.20
+  CiCo                   27.11         27.70         26.63
+  FLA-LLM                41.17         42.18         40.29
+  GFSLT-VLP              22.66         23.75         23.02
+  SignCL                 21.22         22.48         21.42
+  SingleStream           61.59         60.49         61.10
+  Kendall tau             1.00          1.00          1.00
+  gloss-sup lead         20.42         18.31         20.81
+  gloss-free span         29.59         28.53         28.09

@@ -1,0 +1,13 @@
+Identical LLM output for the same call across stability repeats, % of shared calls
+phoenix: 10 runs, 45 run pairs
+  extraction            99.66%  (84997 shared calls)
+  question generation   57.41%  (342231 shared calls)
+  distractors           97.79%  (217984 shared calls)
+  answering             99.93%  (1612061 shared calls)
+  other                 98.35%  (28400 shared calls)
+csl: 10 runs, 45 run pairs
+  extraction            99.69%  (107640 shared calls)
+  question generation   62.59%  (346434 shared calls)
+  distractors           98.35%  (222823 shared calls)
+  answering             99.95%  (2500790 shared calls)
+  other                 99.85%  (30565 shared calls)

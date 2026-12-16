@@ -104,6 +104,9 @@ on a single 32 GB GPU:
 bash src/server/serve_qwen.sh     # serves Qwen2.5-32B-Instruct-AWQ on the port in BEYONDBLEU_VLLM_URL
 ```
 
+The answerer-independence appendix re-answers the banks with two other LLMs, each served
+in turn by `bash src/server/serve_answerer.sh gpt-oss-20b` or `... gemma-4-26b`.
+
 ## Applying the QA metric to a new dataset
 
 [src/qa_evaluation/qa_eval.py](src/qa_evaluation/qa_eval.py) builds a QA bank from any

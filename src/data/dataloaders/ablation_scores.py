@@ -167,7 +167,7 @@ class AblationQAScoresLoader(BaseDataLoader):
     """Loads the QA-on-ablation results into a models x conditions frame.
 
     Reads ``results.json`` written by src/experiments/slt/ablation_qa_vs_bleu.py
-    (macro QA accuracy % and the matched corpus BLEU-4, both scored on exactly the
+    (QA accuracy % and the matched corpus BLEU-4, both scored on exactly the
     same question-bearing samples), so a QA retention heatmap is directly comparable
     to the BLEU-4 one. data_root is the repo's ``results/main/`` dir; the per-dataset
     subdir comes from QA_RUN_DIRS and the LLM subdir (``teacher``) is auto-detected
@@ -192,11 +192,14 @@ class AblationQAScoresLoader(BaseDataLoader):
 
     def load_scores(self, dataset: str = "phoenix", teacher: Optional[str] = None,
                     signal: str = "qa") -> pd.DataFrame:
-        """models x conditions frame of `signal` ("qa" = macro QA %, "bleu4" = the
-        matched corpus BLEU-4). Rows are display labels in DISPLAY_ORDER; conditions
-        with no scored predictions come back NaN."""
-        if signal not in ("qa", "bleu4"):
-            raise ValueError(f"signal must be 'qa' or 'bleu4', got {signal!r}")
+        """models x conditions frame of `signal`: "qa" = the run's QA % (pooled over
+        questions), "qa_macro" = mean per-instance QA %, "bleu4" = the matched corpus
+        BLEU-4. Rows are display labels in DISPLAY_ORDER; conditions with no scored
+        predictions come back NaN. The tracked corruption sweep (qwen2.5-32b-corruption)
+        predates the pooled score: its "qa" is per-instance and it has no "qa_macro",
+        so "qa_macro" falls back to "qa" there."""
+        if signal not in ("qa", "qa_macro", "bleu4"):
+            raise ValueError(f"signal must be 'qa', 'qa_macro' or 'bleu4', got {signal!r}")
         run = self.run_dir(dataset, teacher)
         res = json.loads((run / "results.json").read_text(encoding="utf-8"))
         meta_ds = res.get("meta", {}).get("dataset")
@@ -209,7 +212,7 @@ class AblationQAScoresLoader(BaseDataLoader):
             key = entry["model"]
             row: dict[str, object] = {"model": labels.get(key, key)}
             for cond in entry.get("conditions", []):
-                v = cond.get(signal)
+                v = cond.get(signal, cond.get("qa") if signal == "qa_macro" else None)
                 row[cond["condition"]] = float("nan") if v is None else v
             rows.append(row)
         if not rows:

@@ -67,6 +67,7 @@ are the paper's `\label`s.
 | Tab. `combined_results` (Phoenix-2014T) | [ablation_qa_vs_bleu/qwen2.5-32b/tables.txt](ablation_qa_vs_bleu/qwen2.5-32b/tables.txt) |
 | Tab. `combined_results` (CSL-Daily) | [ablation_qa_vs_bleu_csl/qwen2.5-32b/tables.txt](ablation_qa_vs_bleu_csl/qwen2.5-32b/tables.txt) |
 | Tab. `combined_results`, BLEU-1 and BLEU-4 confidence intervals | [ablation_bleu_scores/](ablation_bleu_scores/) |
+| Tab. `combined_results`, QA confidence intervals | [ablation_qa_vs_bleu/qwen2.5-32b/qa_ci.txt](ablation_qa_vs_bleu/qwen2.5-32b/qa_ci.txt), [ablation_qa_vs_bleu_csl/qwen2.5-32b/qa_ci.txt](ablation_qa_vs_bleu_csl/qwen2.5-32b/qa_ci.txt) |
 
 **Fig. `sensitivity`**: local sensitivity of BLEU-4 and QA to training-likeness, at fixed reference length.
 

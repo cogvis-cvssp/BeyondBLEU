@@ -3,11 +3,11 @@ Phoenix-2014T: 10 independent runs (run01, run02, run03, run04, run05, run06, ru
 QA accuracy (%) across runs                                    | BLEU-4 (must be constant)
 model             mean      SD     min     max   range      CV   ~CI/2  |     mean      SD
 SingleStream     65.85    0.27   65.28   66.22    0.94  0.0042    2.39  |    22.84  0.0000
-CiCo             56.47    0.34   56.04   57.03    0.99  0.0059    2.57  |    23.58  0.0000
-FLA-LLM          55.23    0.17   54.99   55.48    0.50  0.0030    2.53  |    21.10  0.0000
+CiCo             56.47    0.34   56.04   57.03    0.99  0.0059    2.59  |    23.58  0.0000
+FLA-LLM          55.23    0.17   54.99   55.48    0.50  0.0030    2.57  |    21.10  0.0000
 SignCL           54.28    0.17   53.93   54.54    0.61  0.0030    2.60  |    22.66  0.0000
-GFSLT-VLP        53.93    0.24   53.51   54.29    0.78  0.0045    2.50  |    22.21  0.0000
-C2RL             53.05    0.32   52.56   53.47    0.91  0.0059    2.65  |    21.17  0.0000
+GFSLT-VLP        53.93    0.24   53.51   54.29    0.78  0.0045    2.52  |    22.21  0.0000
+C2RL             53.05    0.32   52.56   53.47    0.91  0.0059    2.63  |    21.17  0.0000
 
   SD    = sample SD across the independent runs (the pipeline noise).
   ~CI/2 = mean half-width of the within-run bootstrap 95% CI over instances
@@ -38,12 +38,12 @@ CSL-Daily: 10 independent runs (run01, run02, run03, run04, run05, run06, run07,
 ====================================================================================================
 QA accuracy (%) across runs                                    | BLEU-4 (must be constant)
 model             mean      SD     min     max   range      CV   ~CI/2  |     mean      SD
-SingleStream     61.42    0.26   60.93   61.79    0.87  0.0042    2.01  |    28.17  0.0094
-CiCo             26.89    0.14   26.65   27.13    0.47  0.0053    1.73  |    11.93  0.0075
-FLA-LLM          40.95    0.21   40.57   41.26    0.70  0.0050    2.03  |    16.90  0.0070
-SignCL           21.09    0.17   20.85   21.45    0.60  0.0082    1.70  |    10.88  0.0076
-GFSLT-VLP        22.19    0.11   22.00   22.32    0.32  0.0049    1.78  |    10.82  0.0016
-C2RL             11.55    0.12   11.35   11.72    0.37  0.0103    1.38  |     6.98  0.0091
+SingleStream     61.42    0.26   60.93   61.79    0.87  0.0042    2.04  |    28.17  0.0094
+CiCo             26.89    0.14   26.65   27.13    0.47  0.0053    1.72  |    11.93  0.0075
+FLA-LLM          40.95    0.21   40.57   41.26    0.70  0.0050    2.06  |    16.90  0.0070
+SignCL           21.09    0.17   20.85   21.45    0.60  0.0082    1.66  |    10.88  0.0076
+GFSLT-VLP        22.19    0.11   22.00   22.32    0.32  0.0049    1.65  |    10.82  0.0016
+C2RL             11.55    0.12   11.35   11.72    0.37  0.0103    1.31  |     6.98  0.0091
 
   SD    = sample SD across the independent runs (the pipeline noise).
   ~CI/2 = mean half-width of the within-run bootstrap 95% CI over instances

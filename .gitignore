@@ -41,10 +41,17 @@ results/appendix/human_eval/tables/*
 !results/appendix/human_eval/tables/human_eval.txt
 !results/appendix/human_eval/tables/human_eval.tex
 !results/appendix/human_eval/tables/answer_quality.tex
+!results/appendix/human_eval/tables/answer_quality.txt
 
 # --- local inputs --------------------------------------------------------------
 # Checkpoints and datasets (see the README, "Checkpoints" and "Configuration").
 external/
+
+# --- paper and poster sources ----------------------------------------------------
+# Local working files (LaTeX, poster artwork). The figures the code produces are
+# tracked under results/.
+/paper/
+/appendix.tex
 
 # --- LaTeX build products ----------------------------------------------------
 *.aux

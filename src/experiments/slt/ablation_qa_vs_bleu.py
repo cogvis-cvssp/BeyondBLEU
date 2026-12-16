@@ -39,6 +39,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import random
 import re
@@ -56,6 +57,7 @@ from bank_io import bind_bank, read_bank  # noqa: E402  # type: ignore[import-no
 from model_utils import detect_served_model  # noqa: E402  # type: ignore[import-not-found]
 from metrics import corpus_bleu  # noqa: E402  # type: ignore[import-not-found]
 from registry import load_aux_prompts, load_prompt_set, unit_prompt_texts
+from utils_prompt import read_prompt  # noqa: E402  # type: ignore[import-not-found]
 from reporting import (  # noqa: E402  # type: ignore[import-not-found]
     render_ablation_qa_bleu_latex,
     render_ablation_qa_bleu_text,
@@ -198,6 +200,10 @@ def main() -> None:
                    help="Samples for the mismatch-floor estimate (0 = all question-bearing samples).")
     p.add_argument("--pred-root", type=Path, default=PRED_ROOT)
     p.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    p.add_argument("--answer-prompt", type=Path, default=None,
+                   help="Answer with this prompt file instead of the language's answerer, "
+                        "e.g. src/prompts/legacy/answerer_de_corruption_sweep.txt to re-answer "
+                        "the Phoenix corruption-sweep bank as the paper's sweep did.")
     p.add_argument("--bank", type=Path, default=None,
                    help="Score against an existing bank instead of generating one, e.g. "
                         "data/qa_banks/phoenix.jsonl.gz to score a new model on the "
@@ -226,6 +232,8 @@ def main() -> None:
         sys.exit(f"No models with predictions under {args.pred_root} for dataset={args.dataset}.")
 
     prompts = load_prompt_set(lang)
+    if args.answer_prompt:
+        prompts = dataclasses.replace(prompts, answerer=read_prompt(args.answer_prompt))
     aux = load_aux_prompts()
 
     url = (args.backend_url or VLLM_BASE_URL).rstrip("/")

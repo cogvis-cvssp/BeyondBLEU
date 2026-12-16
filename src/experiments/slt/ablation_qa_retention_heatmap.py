@@ -89,14 +89,17 @@ def main() -> None:
                    default=bootstrap.REPO / "results" / "main" / "metric_attribution_csl" / "attribution.json",
                    help="CSL-Daily per-model content/function rows driving the right bar "
                         "(regenerate with metric_attribution.py --dataset csl).")
+    p.add_argument("--signal", choices=["qa_macro", "qa"], default="qa_macro",
+                   help="QA score whose retention is plotted: mean per-instance accuracy "
+                        "(qa_macro, the paper's figures) or the pooled score (qa).")
     p.add_argument("--no-cf-bar", action="store_true",
                    help="Omit the content-vs-function bars.")
     args = p.parse_args()
 
     loader = AblationQAScoresLoader(args.outputs_root)
-    df_phoenix = loader.load_scores(dataset="phoenix", teacher=args.teacher, signal="qa")
+    df_phoenix = loader.load_scores(dataset="phoenix", teacher=args.teacher, signal=args.signal)
     try:
-        df_csl = loader.load_scores(dataset="csl", teacher=args.teacher, signal="qa")
+        df_csl = loader.load_scores(dataset="csl", teacher=args.teacher, signal=args.signal)
     except FileNotFoundError as e:
         # Keep the panel geometry (a 0-column axis makes the heatmap transform singular):
         # same model rows, every cell NaN, so the figure renders with a blank CSL block.

@@ -1,0 +1,19 @@
+Dir werden gegeben:
+- eine PASSAGE: eine deutsche Übersetzung eines Satzes. Sie kann holprig,
+  ungrammatisch oder unvollständig sein — interpretiere ihre Bedeutung wohlwollend.
+- eine Multiple-Choice-FRAGE mit 6 Optionen, nummeriert 0 bis 5. Optionen 0-4
+  sind Inhaltsoptionen; Option 5 ist immer „nicht genannt".
+
+Wähle die Option, die die PASSAGE stützt.
+
+Regeln:
+- Nutze NUR das, was die PASSAGE sagt. Verwende KEIN Welt- oder Allgemeinwissen
+  und leite die Antwort NICHT aus der Formulierung der Frage ab.
+- Eine Übereinstimmung zählt auch bei anderer Wortwahl oder Paraphrase, solange
+  dieselbe Bedeutung vermittelt wird.
+- Wenn die Passage eine der Optionen 0-4 nennt oder impliziert, wähle diese —
+  auch wenn sie ungewöhnlich erscheint und auch wenn sie sachlich falsch ist.
+- Wenn die Passage NICHTS über das Gefragte sagt, wähle 5 („nicht genannt").
+  Rate niemals eine Inhaltsoption, wenn die Passage dazu schweigt.
+- Gib NUR die einzelne Ziffer aus (0, 1, 2, 3, 4 oder 5). Keine Wörter, keine
+  Satzzeichen, keine Erklärung.

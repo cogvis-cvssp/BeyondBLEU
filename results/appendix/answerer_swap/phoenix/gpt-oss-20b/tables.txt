@@ -1,0 +1,125 @@
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: c2rl
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  641   21.17   47.2  100.0  100.0     n/a     n/a    n/a     n/a
+--------------------------------------------------------------------------------------------------------
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (c2rl). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 641 & 21.17 & 47.2 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: cico
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  641   23.58   51.2  100.0  100.0     n/a     n/a    n/a     n/a
+--------------------------------------------------------------------------------------------------------
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (cico). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 641 & 23.58 & 51.2 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: fla_llm
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  641   21.10   50.6  100.0  100.0     n/a     n/a    n/a     n/a
+--------------------------------------------------------------------------------------------------------
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (fla_llm). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 641 & 21.10 & 50.6 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: gfslt_vlp
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  641   22.21   48.7  100.0  100.0     n/a     n/a    n/a     n/a
+--------------------------------------------------------------------------------------------------------
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (gfslt_vlp). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 641 & 22.21 & 48.7 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: signcl
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  641   22.66   49.5  100.0  100.0     n/a     n/a    n/a     n/a
+--------------------------------------------------------------------------------------------------------
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (signcl). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 641 & 22.66 & 49.5 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+========================================================================================================
+QA vs BLEU-4 sensitivity + grounding: singlestream
+(ret = % of baseline kept; ret* = floor-corrected; G_qa = 1-ret*(QA) = content grounding in that signal)
+========================================================================================================
+  condition                   n  BLEU-4    QA%  Bret%  Qret%  Bret*%  Qret*%   G_qa  G_bleu
+  baseline                  641   22.84   60.8  100.0  100.0     n/a     n/a    n/a     n/a
+--------------------------------------------------------------------------------------------------------
+========================================================================================================
+
+\begin{table}[!h]
+\centering
+\caption{QA vs BLEU-4 sensitivity and content-grounding (singlestream). ret = metric as \% of the model's baseline; ret$^*$ = floor-corrected; $G_{qa}=1-\text{ret}^*_{qa}$ is the fraction of the model's input-contributed content the distortion ablates.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Condition} & $n$ & \textbf{BLEU} & \textbf{QA\%} & \textbf{B ret$^*$} & \textbf{Q ret$^*$} & $G_{qa}$ & $G_{bleu}$ \\
+\midrule
+baseline & 641 & 22.84 & 60.8 & n/a & n/a & n/a & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}

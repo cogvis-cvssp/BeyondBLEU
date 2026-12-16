@@ -136,19 +136,24 @@ def main() -> None:
               f"{[c for c in KINDS if v[c]['n']][0]} condition annotated, "
               f"n={sum(v[c]['n'] for c in KINDS)})")
     pooled = _pool(per_ds)
+    # The counts the appendix prose quotes (judge vs key, 'not stated' choices) sit
+    # beside the table in answer_quality.txt, since the annotations are not released.
+    lines = []
     for lab, per in [("All datasets", pooled)] + sorted(per_ds.items(), key=lambda kv: order_key(kv[0])):
         for k in KINDS:
             d = per[k]
-            print(f"  {lab:<20}{k:<11}" + _cells(d, False, False)
-                  + f" | vs key: you {d['hk']}/{d['n']}, model {d['tk']}/{d['n']}"
-                  + f" | 'not stated': you {d['hns']}, model {d['tns']}"
-                  + (f" | agreement as first judged {d['first']}/{d['n']}"
-                     if d["first"] != d["agree"] else ""))
+            lines.append(f"  {lab:<20}{k:<11}" + _cells(d, False, False)
+                         + f" | vs key: judge {d['hk']}/{d['n']}, model {d['tk']}/{d['n']}"
+                         + f" | 'not stated': judge {d['hns']}, model {d['tns']}"
+                         + (f" | agreement as first judged {d['first']}/{d['n']}"
+                            if d["first"] != d["agree"] else ""))
+    print("\n".join(lines))
     out = args.out_dir or TABLES_DIR
     out.mkdir(parents=True, exist_ok=True)
     (out / "answer_quality.tex").write_text(render_latex(per_ds, pooled, args.label) + "\n",
                                             encoding="utf-8")
-    print(f"\n-> {out / 'answer_quality.tex'}")
+    (out / "answer_quality.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"\n-> {out / 'answer_quality.tex'}\n-> {out / 'answer_quality.txt'}")
 
 
 if __name__ == "__main__":

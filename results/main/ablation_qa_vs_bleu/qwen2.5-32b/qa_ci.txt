@@ -1,0 +1,8 @@
+phoenix: QA % (baseline, qwen2.5-32b), pooled score with 95% bootstrap interval over instances (B=2000, seed 42)
+  system             QA     lo     hi  CI/2
+  SingleStream    65.54  63.19  67.95  2.38
+  CiCo            56.20  53.53  58.79  2.63
+  FLA-LLM         54.94  52.38  57.64  2.63
+  SignCL          53.81  51.22  56.43  2.60
+  GFSLT-VLP       53.47  51.00  55.99  2.50
+  C2RL            52.63  50.07  55.30  2.61

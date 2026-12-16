@@ -7,7 +7,8 @@
 # built from the same runs by qa_cost_report.py.
 #
 #   ACCURACY   per model: mean QA %, SD across runs, min/max, CV, and (for scale)
-#              the mean within-run bootstrap 95% CI half-width over instances. The
+#              the mean within-run bootstrap 95% CI half-width of the pooled score,
+#              resampling instances (metrics.pooled_qa_ci). The
 #              comparison that matters for the paper is SD_across_runs vs that
 #              half-width: if the pipeline noise is well inside the sampling CI the
 #              table's intervals already dominate it.
@@ -49,6 +50,7 @@ import bootstrap  # noqa: E402  (sets sys.path + data paths; must import first)
 
 import numpy as np  # noqa: E402
 
+from metrics import pooled_qa_ci  # noqa: E402  # type: ignore[import-not-found]
 from model_registry import DISPLAY_ORDER, models_for  # noqa: E402  # type: ignore[import-not-found]
 from slt_predictions import AblationPredictionsLoader  # noqa: E402  # type: ignore[import-not-found]
 
@@ -119,16 +121,9 @@ def _summary(xs):
             "range": max(xs) - min(xs), "cv": (s / m) if m else None, "values": xs}
 
 
-def _boot_ci(acc, n_boot: int, seed: int, alpha: float = 0.05):
-    """Percentile bootstrap 95% CI (in %) of the mean per-instance accuracy."""
-    if len(acc) < 2:
-        return None
-    a = np.asarray(acc, dtype=float)
-    rng = np.random.default_rng(seed)
-    idx = rng.integers(0, len(a), size=(n_boot, len(a)))
-    means = a[idx].mean(axis=1) * 100.0
-    lo, hi = np.percentile(means, [alpha / 2 * 100, (1 - alpha / 2) * 100])
-    return {"lo": float(lo), "hi": float(hi), "half_width": float((hi - lo) / 2)}
+def _boot_ci(acc, n_q, n_boot: int, seed: int):
+    """Percentile bootstrap 95% CI (in %) of the pooled QA score over instances."""
+    return pooled_qa_ci([round(a * q) for a, q in zip(acc, n_q)], n_q, n_boot, seed)
 
 
 def _kendall_tau(order_a, order_b):
@@ -193,7 +188,7 @@ def analyse_dataset(root: Path, dataset: str, rank_models, n_boot: int, seed: in
         qa = [r["models"][k]["qa"] for r in per_run if k in r["models"]]
         bleu = [r["models"][k]["bleu4"] for r in per_run if k in r["models"]]
         n_scored = [r["models"][k]["n"] for r in per_run if k in r["models"]]
-        cis = [_boot_ci(r["models"][k]["acc"], n_boot, seed) for r in per_run if k in r["models"]]
+        cis = [_boot_ci(r["models"][k]["acc"], r["models"][k]["n_q"], n_boot, seed) for r in per_run if k in r["models"]]
         cis = [c for c in cis if c]
         acc_stats[k] = {
             "label": labels.get(k, k),

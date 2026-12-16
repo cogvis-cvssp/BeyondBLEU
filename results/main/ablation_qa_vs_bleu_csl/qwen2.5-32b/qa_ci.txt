@@ -1,0 +1,8 @@
+csl: QA % (baseline, qwen2.5-32b), pooled score with 95% bootstrap interval over instances (B=2000, seed 42)
+  system             QA     lo     hi  CI/2
+  SingleStream    61.59  59.51  63.64  2.07
+  CiCo            27.11  25.40  28.87  1.74
+  FLA-LLM         41.17  39.12  43.37  2.13
+  SignCL          21.22  19.65  22.97  1.66
+  GFSLT-VLP       22.66  21.05  24.39  1.67
+  C2RL            11.57  10.32  12.93  1.31

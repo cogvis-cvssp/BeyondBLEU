@@ -1,0 +1,15 @@
+Phoenix-2014T
+  segments            8,257  (7,096 / 519 / 642 train/dev/test)
+  test tokens         7,816 over 1,001 types, 12.2 per sentence
+  test glosses        4,264 over 411 types (training gloss vocabulary 1,085)
+  training types      2,887; test types unseen in training 59
+  OOV rate            0.77% of test tokens
+  distinct references 630 of 642
+
+CSL-Daily
+  segments            20,653  (18,400 / 1,077 / 1,176 train/dev/test)
+  test characters     19,239 over 1,346 types, 16.4 per sentence
+  test glosses        9,002 over 1,345 types (training gloss vocabulary 2,000)
+  training types      2,277; test types unseen in training 37
+  OOV rate            0.31% of test characters
+  distinct references 798 of 1,176

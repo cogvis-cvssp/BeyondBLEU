@@ -10,16 +10,16 @@ HARDWARE
   CPU: Intel(R) Core(TM) Ultra 9 285   logical cores: 24   RAM: 62.3 GiB
 
 COMPUTE
-  wall-clock: 73674.46 s (20.4651 h)   devices used: 1   GPU-hours: 20.4651
+  wall-clock: 45.47 s (0.0126 h)   devices used: 1   GPU-hours: 0.0126
 
 INFERENCE (LLM requests, client-side)
-  requests this run: 2238494 new   concurrency: 48
-  throughput: 30.384 req/s   amortized latency: 1.58 s/req
+  requests this run: 0 new   concurrency: 48
+  throughput: None req/s   amortized latency: None s/req
 
 SOFTWARE
-  python: 3.13.5   platform: Linux-6.8.0-110-generic-x86_64-with-glibc2.35
-  packages: torch=2.11.0, transformers=5.2.0, sacrebleu=2.6.0, scipy=1.17.1, numpy=2.4.2, requests=2.32.3, tqdm=4.67.1
+  python: 3.9.23   platform: Linux-6.8.0-138-generic-x86_64-with-glibc2.35
+  packages: torch=2.8.0, transformers=4.55.0, sacrebleu=2.6.0, scipy=1.13.1, numpy=1.26.4, requests=2.32.4, tqdm=4.67.1
   packages not installed in this env: vllm
-  CUDA runtime (torch): 13.0   cuDNN: 91900   NCCL: 2.28.9
+  CUDA runtime (torch): 12.8   cuDNN: 91002   NCCL: 2.27.3
   nvcc: None   compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
 ====================================================================================

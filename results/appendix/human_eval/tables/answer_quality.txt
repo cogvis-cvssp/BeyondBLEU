@@ -1,0 +1,6 @@
+  All datasets        reference    50 100.0 [92.9,100.0] k=1.00  | vs key: judge 50/50, model 50/50 | 'not stated': judge 0, model 0
+  All datasets        hypothesis   50  92.0 [81.2, 96.8] k=0.88  | vs key: judge 16/50, model 19/50 | 'not stated': judge 28, model 24
+  Phoenix-2014T (de)  reference    25 100.0 [86.7,100.0] k=1.00  | vs key: judge 25/25, model 25/25 | 'not stated': judge 0, model 0
+  Phoenix-2014T (de)  hypothesis   25  88.0 [70.0, 95.8] k=0.85  | vs key: judge 13/25, model 15/25 | 'not stated': judge 8, model 5
+  CSL-Daily (zh)      reference    25 100.0 [86.7,100.0] k=1.00  | vs key: judge 25/25, model 25/25 | 'not stated': judge 0, model 0
+  CSL-Daily (zh)      hypothesis   25  96.0 [80.5, 99.3] k=0.89  | vs key: judge 3/25, model 4/25 | 'not stated': judge 20, model 19

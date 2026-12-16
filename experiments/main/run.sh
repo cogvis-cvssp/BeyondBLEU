@@ -130,6 +130,11 @@ if [ -d "$R/qa_stability/logs" ]; then $PY src/experiments/slt/qa_cost_report.py
 else printf '    tracked: %s\n' "$R/qa_stability/cost_table.txt"; fi
 $PY src/experiments/slt/qa_stability_report.py --root $R/qa_stability
 
+step "Per-stage identical-output rates across the repeats (Appendix, run-to-run stability)  [cheap, needs the repeats' caches]"
+# Reads the repeats' LLM caches, which are not released (they quote the references).
+if need llm; then $PY src/experiments/slt/qa_stability_identity.py --root $R/qa_stability
+else skip "tracked: $R/qa_stability/identity.txt"; fi
+
 step "Tab. questiongeneration, signed rows: coverage over the ten stability banks  [spaCy]"
 # Reads the repeats' questions.jsonl (reference text included), which only a --rerun of
 # the stability repeats above writes; the tracked copies carry only ref_sha256.
@@ -146,5 +151,6 @@ $PY src/visualization/overfitting_onecol.py --view sensitivity
 
 step "Tab. combined_results"
 printf '    from the QA scoring step: %s\n' "$R/ablation_qa_vs_bleu{,_csl}/qwen2.5-32b/tables.txt"
+$PY src/experiments/slt/qa_confidence_intervals.py     # the QA column's 95% intervals
 
 printf '\n-> %s\n' "$R/README.md  (where each figure and table lives)"

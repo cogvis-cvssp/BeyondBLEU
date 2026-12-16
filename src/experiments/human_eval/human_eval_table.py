@@ -15,13 +15,15 @@ from __future__ import annotations
 # -----------------------------------------------------------------------------
 
 import argparse
+import json
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import bootstrap  # noqa: F401,E402  (puts src/qa_evaluation/human_eval on sys.path)
-from common import PACKS_DIR, TABLES_DIR, wilson  # noqa: E402
+from common import ANNOTATIONS_DIR, PACKS_DIR, TABLES_DIR, wilson  # noqa: E402
 from extraction_table import merge_rows, order_key, row_for  # noqa: E402
 from qa_table import collect  # noqa: E402
 
@@ -145,6 +147,28 @@ def render(names: List[str], data, latex: bool, max_spans, max_items, label: str
     return "\n".join(L)
 
 
+def segmentation_summary(annotators: Optional[List[str]]) -> str:
+    """The per-reference span-size judgement of stage 1 (about right / over- / under-
+    segmented), pooled over every pack that carries it. Not a table row: it is judged
+    once per reference rather than per span, and not on every dataset."""
+    per: Dict[str, Counter] = {}
+    for f in sorted(ANNOTATIONS_DIR.glob("*/unit_extraction__*.json")):
+        if annotators and f.stem.split("__", 1)[1] not in annotators:
+            continue
+        resp = json.loads(f.read_text(encoding="utf-8")).get("responses", {})
+        c = Counter(r["segmentation"] for r in resp.values() if r.get("segmentation"))
+        if c:
+            per.setdefault(f.parent.name, Counter()).update(c)
+    tot = sum(per.values(), Counter())
+    n = sum(tot.values())
+    if not n:
+        return ""
+    lo, hi = wilson(tot["a"], n)
+    return (f"Span size (per reference, {n} references in {', '.join(sorted(per))}): "
+            f"about right {tot['a']}/{n} = {100 * tot['a'] / n:.1f}% [{lo:.1f}, {hi:.1f}], "
+            f"over-segmented {tot['o']}, under-segmented {tot['u']}, both {tot['b']}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="The human evaluation as one transposed table.")
     p.add_argument("--max-spans", type=int, default=None)
@@ -155,6 +179,8 @@ def main() -> None:
     args = p.parse_args()
     names, data = gather(args.max_spans, args.max_items, args.annotator)
     txt = render(names, data, False, args.max_spans, args.max_items, args.label)
+    seg = segmentation_summary(args.annotator)
+    txt += f"\n\n{seg}" if seg else ""
     tex = render(names, data, True, args.max_spans, args.max_items, args.label)
     print(txt)
     out = args.out_dir or TABLES_DIR

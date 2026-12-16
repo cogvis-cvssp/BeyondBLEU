@@ -154,6 +154,26 @@ def correlations(xs: List[float], ys: List[float]) -> Dict:
 QUALITY_BINS = [("Q1", 1.0, 1.5), ("Q2", 2.0, 2.5), ("Q3", 3.0, 3.5), ("Q4", 4.0, 4.0)]
 
 
+def pooled_qa_ci(n_correct: List[int], n_q: List[int], n_boot: int = 2000,
+                 seed: int = 42, alpha: float = 0.05) -> Optional[Dict]:
+    """Percentile bootstrap CI (in %) of the pooled QA score, resampling instances.
+
+    The score is sum(n_correct) / sum(n_q) over the question-bearing references (the
+    number every QA table reports); each resample draws the references with
+    replacement and recomputes that ratio, so a reference's questions move together.
+    """
+    import numpy as np
+    if len(n_q) < 2:
+        return None
+    c = np.asarray(n_correct, dtype=float)
+    q = np.asarray(n_q, dtype=float)
+    idx = np.random.default_rng(seed).integers(0, len(q), size=(n_boot, len(q)))
+    scores = c[idx].sum(axis=1) / q[idx].sum(axis=1) * 100.0
+    lo, hi = np.percentile(scores, [alpha / 2 * 100, (1 - alpha / 2) * 100])
+    return {"score": float(c.sum() / q.sum() * 100.0), "lo": float(lo), "hi": float(hi),
+            "half_width": float((hi - lo) / 2)}
+
+
 def roc_auc(pos: List[float], neg: List[float]) -> Optional[float]:
     """P(pos > neg) via Mann-Whitney U (probabilistic AUC). None if scipy missing/empty."""
     if _sp is None or not pos or not neg:

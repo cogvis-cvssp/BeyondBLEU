@@ -22,35 +22,35 @@
     }
   },
   "software": {
-    "python": "3.13.5",
-    "platform": "Linux-6.8.0-110-generic-x86_64-with-glibc2.35",
+    "python": "3.9.23",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
     "packages": {
-      "torch": "2.11.0",
+      "torch": "2.8.0",
       "vllm": null,
-      "transformers": "5.2.0",
+      "transformers": "4.55.0",
       "sacrebleu": "2.6.0",
-      "scipy": "1.17.1",
-      "numpy": "2.4.2",
-      "requests": "2.32.3",
+      "scipy": "1.13.1",
+      "numpy": "1.26.4",
+      "requests": "2.32.4",
       "tqdm": "4.67.1"
     },
-    "cuda_runtime": "13.0",
-    "cudnn": 91900,
-    "nccl": "2.28.9",
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "nccl": "2.27.3",
     "nvcc": null,
     "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
   },
   "compute": {
-    "wall_clock_s": 73674.46,
-    "wall_clock_h": 20.4651,
+    "wall_clock_s": 45.47,
+    "wall_clock_h": 0.0126,
     "n_devices_used": 1,
-    "gpu_hours": 20.4651
+    "gpu_hours": 0.0126
   },
   "inference": {
-    "llm_calls_new": 2238494,
+    "llm_calls_new": 0,
     "llm_calls_cached": 0,
     "concurrency": 48,
-    "throughput_req_per_s": 30.384,
-    "amortized_latency_s_per_req": 1.58
+    "throughput_req_per_s": null,
+    "amortized_latency_s_per_req": null
   }
 }
