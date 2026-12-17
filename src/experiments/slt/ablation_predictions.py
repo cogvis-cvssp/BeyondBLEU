@@ -262,7 +262,7 @@ resolution:
     $SLT_SEG_ROOT/csl/<video>.npz
 then set SLT_SEG_ROOT in site.env. The bounding-box variants are derived from these
 masks at load time. To decode without the masking conditions, pass --conditions with
-the non-spatial ones. See also the "Spatial masks" paragraph of the README."""
+the non-spatial ones. See also the "Spatial masks" paragraph of docs/REPRODUCING.md."""
 
 
 def _run_family_dataset(apis, family, dataset, split, conditions, batch_size, skip_existing,

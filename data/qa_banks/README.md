@@ -59,7 +59,7 @@ Every recipe below reproduces all hashes in these files.
 ## Use
 
 Score a new SLT system on the paper's bank, with your own references in the
-prediction files (see the top-level README):
+prediction files (see docs/USING_THE_METRIC.md):
 
 ```bash
 python src/experiments/slt/ablation_qa_vs_bleu.py --dataset phoenix \

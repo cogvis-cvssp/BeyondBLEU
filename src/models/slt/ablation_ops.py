@@ -209,7 +209,7 @@ def _require_mask(seg_path: Path) -> Path:
     if not seg_path.exists():
         raise FileNotFoundError(
             f"spatial mask missing: {seg_path}. Every test video needs a mask file under "
-            f"SLT_SEG_ROOT; see the 'Spatial masks' paragraph of the README.")
+            f"SLT_SEG_ROOT; see the 'Spatial masks' paragraph of docs/REPRODUCING.md.")
     return seg_path
 
 

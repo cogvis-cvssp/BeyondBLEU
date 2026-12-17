@@ -59,7 +59,7 @@ DATASET_NAME = {"phoenix": "phoenix2014t", "csl": "csldaily"}
 
 # Checkpoints under SLT_CHECKPOINTS_ROOT (BEYONDBLEU_SLT_CHECKPOINTS), one per
 # (family, dataset): <family>/<phoenix|csl>/best_checkpoint.pth, with the trimmed
-# mBART beside them at mbart/<phoenix|csl>/{MBart_trimmed,mytran}. See the README.
+# mBART beside them at mbart/<phoenix|csl>/{MBart_trimmed,mytran}. See docs/REPRODUCING.md.
 CHECKPOINTS: dict[str, dict[str, str]] = {
     fam: {ds: f"{fam}/{ds}/best_checkpoint.pth" for ds in ("phoenix", "csl")}
     for fam in SLT_FAMILIES
